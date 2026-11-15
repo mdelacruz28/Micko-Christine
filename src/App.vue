@@ -11,11 +11,14 @@ import FAQSection from './components/FAQSection.vue'
 import RSVPSection from './components/RSVPSection.vue'
 import ClosingSection from './components/ClosingSection.vue'
 import DressCodeSection from './components/DressCodeSection.vue'
+import BackgroundMusic from './components/BackgroundMusic.vue'
 
 const invitationOpened = ref(false)
 const mainRef = ref(null)
+const musicRef = ref(null)
 let openingFrame
 let disposed = false
+const handleInvitationOpening = () => musicRef.value?.playFromGesture()
 const handleInvitationOpened = async () => {
   if (invitationOpened.value) return
   invitationOpened.value = true
@@ -35,6 +38,7 @@ onBeforeUnmount(() => {
 <template>
   <IntroScreen
     v-if="!invitationOpened"
+    @opening="handleInvitationOpening"
     @opened="handleInvitationOpened"
   />
 
@@ -52,4 +56,17 @@ onBeforeUnmount(() => {
     <RSVPSection />
     <ClosingSection />
   </main>
+
+  <BackgroundMusic ref="musicRef" :visible="invitationOpened" />
 </template>
+
+<style scoped>
+.site-shell {
+  animation: invitation-fade-in 1s ease-out both;
+}
+
+@keyframes invitation-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>

@@ -41,7 +41,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { mountWeddingIntro } from '../utils/weddingIntro'
 
-const emit = defineEmits(['opened'])
+const emit = defineEmits(['opening', 'opened'])
 const introRef = ref(null)
 const artRef = ref(null)
 const isOpening = ref(false)
@@ -86,6 +86,7 @@ function onMotionChange(event) {
 function openInvitation() {
   if (isOpening.value || disposed) return
   isOpening.value = true
+  emit('opening')
   entrance?.finish()
   if (motionQuery?.matches || !introRef.value?.animate) {
     finishOpening()

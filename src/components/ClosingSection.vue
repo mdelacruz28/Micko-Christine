@@ -7,7 +7,7 @@
       <div
         class="closing-content__monogram-placeholder"
         role="img"
-        aria-label="Micko and Christine monogram"
+        aria-label="Monogram nina Micko at Christine"
       >
         M<span>&amp;</span>C
       </div>
@@ -21,7 +21,7 @@
         bagong simula kasama kayo.
       </p>
 
-      <div class="closing-content__names" aria-label="Micko and Christine">
+      <div class="closing-content__names" aria-label="Micko at Christine">
         <span>Micko</span><i>&amp;</i><span>Christine</span>
       </div>
 
