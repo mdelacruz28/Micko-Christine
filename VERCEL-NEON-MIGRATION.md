@@ -48,7 +48,7 @@ Ordinary `npm run dev` does not run the new backend. Ordinary builds still honor
 | VITE_RSVP_API_URL | /api/rsvp (public) |
 | DATABASE_URL | Neon pooled connection string for that environment; server-only |
 | HMAC_SECRET | High-entropy random server secret, at least 43 characters; use a distinct value per environment |
-| RSVP_DEADLINE | 2026-11-15T23:59:59+08:00 |
+| RSVP_DEADLINE | 2026-12-07T23:59:59+08:00 |
 | RSVP_DISABLED | true until the separately approved cutover |
 
 A new secret is appropriate for Neon because old sessions are not migrated. Do not rotate or alter the old Apps Script secret. Preserve the old Google configuration for controlled rollback.

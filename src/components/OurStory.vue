@@ -10,7 +10,7 @@ const chapters = [
     year: 'Ang simula',
     title: 'Noong nagtagpo ang ating mga landas.',
     description: 'Nagsimula sa isang simpleng pagkakakilala. Hindi na namalayan na ang mga kwentuhan at tawanan ay naging isang pagkakaibigang may dalang saya, kapanatagan, at pakiramdam na nasa tahanan',
-    accent: 'Sa isang simpleng "Hello", nag simula ang lahat',
+    // accent: 'Sa isang simpleng "Hello", nag simula ang lahat',
     images: ["/images/story/Paths%20first%20cross/IMG_1546.webp","/images/story/Paths%20first%20cross/IMG_1573.webp","/images/story/Paths%20first%20cross/IMG_1720.webp","/images/story/Paths%20first%20cross/IMG_E0466.webp"],
     alt: 'Sina Micko at Christine sa simula ng kanilang kuwento'
   },
@@ -18,7 +18,7 @@ const chapters = [
     year: 'Bawat kabanata',
     title: 'Araw-araw pinipiliin ang isa’t-isa',
     description: 'Sa lahat ng panahon, bawat kwentuhan, bawat lugar na napuntahan at pupuntahan, unti unting natutunan na hindi lang sa malalaking bagay nasusukat ang pag-ibig. Kung hindi sa araw-araw na pagpili sa isa’t isa',
-    accent: 'Ang ordinaryong araw ang nagiging espesyal kapag kasama ka',
+    // accent: 'Ang ordinaryong araw ang nagiging espesyal kapag kasama ka',
     images: ["/images/story/Growing%20SidebySide/IMG_1552.webp","/images/story/Growing%20SidebySide/IMG_1563.webp","/images/story/Growing%20SidebySide/IMG_1602.webp","/images/story/Growing%20SidebySide/IMG_E1589.webp","/images/story/Growing%20SidebySide/story2.png"],
     alt: 'Sina Micko at Christine na magkasama sa kanilang paglalakbay'
   },
@@ -26,7 +26,7 @@ const chapters = [
     year: 'Ang pangako',
     title: 'Magkasama, sa habangbuhay.',
     description: 'Pinili na simulan ang bagong kabanata na puno ng pasasalamat at pananampalataya. Pangakong mamahalin at pipiliin sa lahat ng panahon at bawat hamon ng buhay.',
-    accent: 'Dito magsisimula ang ating habangbuhay.',
+    // accent: 'Dito magsisimula ang ating habangbuhay.',
     images: ["/images/story/Choosing%20Forever/DCJN2842.JPG","/images/story/Choosing%20Forever/story3.jpg"],
     alt: 'Isang larawan nina Micko at Christine para sa bagong kabanata ng kanilang pagsasama'
   }
@@ -140,8 +140,7 @@ onBeforeUnmount(() => {
   <section id="story" ref="sectionRef" class="story-section">
     <div class="story-section__wash" aria-hidden="true"></div>
     <header class="story-header">
-      <p class="story-header__eyebrow">Ang aming paglalakbay</p>
-      <h2 class="section-heading" id="story-title">Ang Kwento naming Dalawa</h2>
+      <h2 class="section-heading" id="story-title"><span>Ang Aming Kwento</span></h2>
       <p class="story-header__intro">Mula sa simpleng simula hanggang sa panghabang buhay na sabay naming tatahakin</p>
     </header>
 
@@ -180,7 +179,7 @@ onBeforeUnmount(() => {
     </div>
 
     <footer class="story-ending">
-      <p class="story-ending__script">Magkasamang bubuo ng magagandang alaala</p>
+      <!-- <p class="story-ending__script">Magkasamang bubuo ng magagandang alaala</p> -->
       <div class="story-ending__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
     </footer>
   </section>
@@ -203,7 +202,6 @@ onBeforeUnmount(() => {
 .story-section__wash { position: absolute; inset: -48px 0; z-index: -2; opacity: .38; pointer-events: none; background: radial-gradient(circle at 12% 18%, rgba(239,180,159,.28), transparent 25rem), radial-gradient(circle at 88% 62%, rgba(40,77,103,.15), transparent 28rem); }
 .story-depth { position: relative; min-width: 0; }
 .story-header { width: min(100%, 760px); margin: 0 auto clamp(2.5rem, 5vw, 4rem); text-align: center; }
-.story-header__eyebrow { margin: 0 0 .75rem; font-family: 'Allura', cursive; font-size: clamp(1.7rem, 3vw, 2.5rem); color: var(--story-bistre); transform: rotate(-3deg); }
 .story-header h2 { margin: 0; font-size: clamp(4rem, 8vw, 7rem); letter-spacing: -.04em; color: var(--story-blue); }
 .story-header__intro { width: min(100%, 590px); margin: 1.75rem auto 0; font-family: 'Manrope', sans-serif; font-size: clamp(.92rem, 1.5vw, 1.05rem); font-weight: 300; line-height: 1.9; color: rgba(36,49,58,.75); }
 .story-carousel { width: min(100%, 1080px); margin: 0 auto; min-width: 0; }
@@ -239,9 +237,9 @@ onBeforeUnmount(() => {
 .story-dot[aria-current='true'] span { background: var(--story-blue); box-shadow: 0 0 0 4px var(--story-paper), 0 0 0 5px rgba(40,77,103,.35); }
 .story-status { margin: .8rem 0 0; color: var(--story-bistre); text-align: center; font-family: 'Manrope', sans-serif; font-size: .75rem; line-height: 1.7; }
 .story-carousel:focus-visible, .story-arrow:focus-visible, .story-dot:focus-visible { outline: 2px solid var(--story-blue); outline-offset: 5px; }
-.story-ending { margin-top: clamp(3rem, 6vw, 5rem); text-align: center; }
+.story-ending { margin-top: clamp(1.5rem, 3vw, 2.5rem); text-align: center; }
 .story-ending__script { margin: 0; font-family: 'Allura', cursive; font-size: clamp(2.2rem, 5vw, 4rem); color: var(--story-blue); }
-.story-ending__ornament { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1.2rem; }
+.story-ending__ornament { display: flex; justify-content: center; align-items: center; gap: .75rem; }
 .story-ending__ornament span { width: clamp(2rem, 7vw, 5rem); height: 1px; background: rgba(120,97,75,.42); }
 .story-ending__ornament i { width: 6px; height: 6px; border: 1px solid var(--story-melon); transform: rotate(45deg); }
 .story-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
@@ -251,6 +249,8 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 520px) {
   .story-section { padding-inline: 1rem; }
+  .story-ending { margin-top: 1rem; }
+  .story-header h2 span { display: block; white-space: nowrap; }
   .story-arrow { width: 44px; padding: .5rem; flex: 0 0 44px; }
   .story-arrow span { display: none; }
   .story-status { font-size: .8rem; }
@@ -258,7 +258,6 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .story-chapter { transform: none !important; }
   .story-chapter__accent { transform: none; }
-  .story-header__eyebrow { transform: none; }
 }
 </style>
 

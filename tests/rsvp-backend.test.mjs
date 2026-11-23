@@ -30,7 +30,7 @@ test('invalid names, count, duplicates, unknown and ambiguous names fail safely'
 test('duplicate response rows, expiry, lock contention, closed deadline and persistent limits',()=>{
  let b=backend();let t=b.verify().data.sessionToken;b.call(submission(t));b.tables.Responses.push([...b.tables.Responses[1]]);assert.equal(b.verify().error.code,'TEMPORARY_FAILURE');
  b=backend();t=b.verify().data.sessionToken;b.advance(31*60*1000);assert.equal(b.call(submission(t)).error.code,'SESSION_EXPIRED');
- b=backend();b.setLock(false);assert.equal(b.verify().error.code,'TEMPORARY_FAILURE');b.setLock(true);b.setNow('2026-11-16T00:00:00+08:00');t=b.verify().data.sessionToken;assert.equal(b.call(submission(t)).error.code,'RSVP_CLOSED');
+ b=backend();b.setLock(false);assert.equal(b.verify().error.code,'TEMPORARY_FAILURE');b.setLock(true);b.setNow('2026-12-08T00:00:00+08:00');t=b.verify().data.sessionToken;assert.equal(b.call(submission(t)).error.code,'RSVP_CLOSED');
  b=backend();for(let i=0;i<10;i++) b.verify();assert.equal(b.verify().error.code,'RATE_LIMITED');b.advance(11*60*1000);assert.equal(b.verify().ok,true);
 });
 

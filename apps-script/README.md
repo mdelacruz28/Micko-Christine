@@ -1,8 +1,8 @@
 # Approved production deadline
 
-Owner-approved: November 15, 2026, 11:59 PM Philippine Time. Exact cutoff: 2026-11-15T23:59:59+08:00 (2026-11-15T15:59:59Z).
+Owner-approved: December 7, 2026, 11:59 PM Philippine Time. Exact cutoff: 2026-12-07T23:59:59+08:00 (2026-12-07T15:59:59Z).
 
-Production Script Property required: RSVP_DEADLINE = 2026-11-15T23:59:59+08:00. The live property has NOT been read or changed by this work. No source upload or deployment was performed.
+If this legacy script is ever reactivated, its Script Property must be RSVP_DEADLINE = 2026-12-07T23:59:59+08:00. The live property has NOT been read or changed by this work. The previous Apps Script writer remains disabled; no source upload or deployment was performed.
 
 Local Code.gs uses this approved value by default and fails closed if a supplied RSVP_DEADLINE property differs, preventing stale settings from extending the approved cutoff. A newly approved future deadline requires a reviewed source/config update, not an unreviewed property-only extension. Before any separately approved deployment, set/verify the exact property privately and preserve SPREADSHEET_ID, HMAC_SECRET and other unrelated settings.
 

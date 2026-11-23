@@ -7,9 +7,17 @@
   overflow-wrap: break-word; hyphens: none; max-width: 100%; margin-inline: auto;
 }
 #app .site-shell :is(#story, #rsvp) .section-heading { font-size: clamp(2.75rem, calc(2rem + 3vw), 4.75rem); }
+@media (max-width: 520px) {
+  #app .site-shell #story .section-heading { font-size: clamp(2rem, 9vw, 2.5rem); }
+}
 #app .site-shell #rsvp .section-heading { color: #284d67; }
 #app .site-shell :is(.story-chapter, .event-card, .dress-card, .faq-aside) h3 { font-size: clamp(1.55rem, calc(1.1rem + 1.8vw), 2.65rem); line-height: 1.2; text-wrap: balance; }
-#app .site-shell :is(.story-header, .details-header, .entourage-header, .dress-header, .rsvp-header, .faq-header) { margin-bottom: clamp(2.4rem, 5vw, 4rem); }
+#app .site-shell :is(.story-header, .details-header, .timeline-header, .entourage-header, .dress-header, .gallery-header, .rsvp-header, .faq-header) { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+#app .site-shell :is(#story, #details, #timeline, #entourage, #dress-code, #gallery, #faq, #rsvp, #closing) { padding-block: clamp(3.5rem, 5vw, 5rem); }
+@media (max-width: 700px) {
+  #app .site-shell :is(#story, #details, #timeline, #entourage, #dress-code, #gallery, #faq, #rsvp, #closing) { padding-block: 2.5rem; }
+  #app .site-shell :is(.story-header, .details-header, .timeline-header, .entourage-header, .dress-header, .gallery-header, .rsvp-header, .faq-header) { margin-bottom: 1.5rem; }
+}
 #app .site-shell :is(#story, #details, #timeline, #entourage, #dress-code, #faq) { background: rgba(255, 250, 245, .76); }
 #app .site-shell :is(#home, #rsvp, #closing) { background: transparent; }
 #app .site-shell :is(.story-chapter, .event-card, .faq-aside) { background-color: rgba(255, 250, 245, .94); }
@@ -17,24 +25,9 @@
 #app .rsvp-section__overlay { background: linear-gradient(135deg, rgba(20,42,57,.7), rgba(29,55,72,.65) 52%, rgba(47,38,36,.7)); }
 #app .closing-section__overlay { background: linear-gradient(180deg, rgba(12,29,40,.58), rgba(10,24,34,.78)); }
 
-#app .site-shell :is(.story-header__eyebrow, .details-header__eyebrow, .timeline-header__eyebrow, .entourage-header__eyebrow, .dress-header__eyebrow, .rsvp-header__eyebrow, .faq-header__eyebrow, .closing-content__eyebrow) { font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
-
 /* Keep hero text unoutlined and outline the other section headings. */
-#app .site-shell :is(.hero-names, .hero-content__eyebrow) { -webkit-text-stroke: 0; }
-#app .site-shell .hero-content__eyebrow { color: #efb49f; }
+#app .site-shell .hero-names { -webkit-text-stroke: 0; }
 #app .site-shell :is(.section-heading, .gallery-header h2) {
   -webkit-text-stroke: 2px #fff;
   paint-order: stroke fill;
-}
-#app .site-shell :is(.story-header__eyebrow, .details-header__eyebrow, .timeline-header__eyebrow, .entourage-header__eyebrow, .dress-header__eyebrow, .gallery-header__eyebrow, .dress-header__eyebrow, .rsvp-header__eyebrow, .faq-header__eyebrow, .closing-content__eyebrow) {
-  color: var(--pomegranate);
-  -webkit-text-stroke: 1px #fff;
-  paint-order: stroke fill;
-}
-
-/* Use the requested script for section eyebrows; RSVP remains unchanged. */
-#app .site-shell :is(.story-header__eyebrow, .details-header__eyebrow, .timeline-header__eyebrow, .entourage-header__eyebrow, .dress-header__eyebrow, .gallery-header__eyebrow, .faq-header__eyebrow, .closing-content__eyebrow) {
-  font-family: 'Parisienne', cursive;
-  font-weight: 400;
-  font-style: normal;
 }

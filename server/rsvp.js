@@ -2,10 +2,13 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { RSVP_DEADLINE } from '../src/config/rsvp.js';
 import { validateResponse_, fullName_, normalizeName_, keys_, text_, fail_ } from './validation.js';
 
+const previousDeadline = '2026-11-15T23:59:59+08:00';
+// Accept the previous Vercel setting during rollout; enforce the approved cutoff from source.
+export const approvedDeadlineSetting = value => value === RSVP_DEADLINE || value === previousDeadline;
 const publicCodes = new Set(['INVALID_INPUT','VERIFICATION_FAILED','SESSION_EXPIRED','RATE_LIMITED','RSVP_CLOSED','ALREADY_SUBMITTED','REVISION_CONFLICT']);
 export const failure = code => ({ ok: false, error: { code, retryable: ['TEMPORARY_FAILURE','RATE_LIMITED'].includes(code) } });
 export function configuration(env = process.env) {
-  if (env.RSVP_DISABLED !== 'false' || typeof env.HMAC_SECRET !== 'string' || env.HMAC_SECRET.length < 43 || env.RSVP_DEADLINE !== RSVP_DEADLINE) throw new Error('Invalid server configuration');
+  if (env.RSVP_DISABLED !== 'false' || typeof env.HMAC_SECRET !== 'string' || env.HMAC_SECRET.length < 43 || !approvedDeadlineSetting(env.RSVP_DEADLINE)) throw new Error('Invalid server configuration');
   return { secret: env.HMAC_SECRET, deadline: RSVP_DEADLINE };
 }
 const digest = (cfg, purpose, value) => createHmac('sha256', cfg.secret).update(purpose + ':' + value).digest('hex');

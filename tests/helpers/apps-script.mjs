@@ -8,7 +8,7 @@ export const digest = (value) => createHmac('sha256', secret).update(value).dige
 
 export function backend() {
   let now = Date.parse('2026-10-21T12:00:00+08:00');
-  const properties = { SPREADSHEET_ID: 'dummy-sheet', HMAC_SECRET: secret, RSVP_DEADLINE: '2026-11-15T23:59:59+08:00' };
+  const properties = { SPREADSHEET_ID: 'dummy-sheet', HMAC_SECRET: secret, RSVP_DEADLINE: '2026-12-07T23:59:59+08:00' };
   const headers = {
     Invitations: 'invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at',
     GuestNames: 'name_id,invitation_id,display_name,normalized_name,lookup_enabled',

@@ -1,5 +1,5 @@
 /* Local source for the EXISTING private Apps Script project. Never bundle into Vue. */
-const APPROVED_RSVP_DEADLINE_ = '2026-11-15T23:59:59+08:00';
+const APPROVED_RSVP_DEADLINE_ = '2026-12-07T23:59:59+08:00';
 const HEADERS_ = {
   Invitations: ['invitation_id', 'group_label', 'invitation_type', 'reserved_seats', 'code_digest', 'code_version', 'active', 'updates_allowed', 'created_at', 'updated_at'],
   GuestNames: ['name_id', 'invitation_id', 'display_name', 'normalized_name', 'lookup_enabled'],

@@ -4,15 +4,14 @@
     <div class="closing-section__frame" aria-hidden="true"></div>
 
     <div class="closing-content">
-      <div
+      <!-- <div
         class="closing-content__monogram-placeholder"
         role="img"
         aria-label="Monogram nina Micko at Christine"
       >
         M<span>&amp;</span>C
-      </div>
+      </div> -->
 
-      <p class="closing-content__eyebrow">Buong pusong nagpapasalamat</p>
       <h2 class="section-heading">Salamat sa pagiging bahagi ng aming kuwento.</h2>
 
       <p class="closing-content__message">
@@ -165,13 +164,6 @@ function returnToBeginning(event) {
   font-size: 0.65em;
   color: var(--closing-melon);
 }
-.closing-content__eyebrow {
-  margin: 0 0 0.7rem;
-  font-family: "Allura", cursive;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  color: var(--closing-melon);
-  transform: rotate(-3deg);
-}
 .closing-content h2 {
   width: min(100%, 760px);
   margin: 0;
@@ -203,7 +195,7 @@ function returnToBeginning(event) {
   transform: rotate(-6deg);
 }
 .closing-content__names i {
-  font-family: "Allura", cursive;
+  font-family: "Parisienne", cursive;
   font-size: 0.72em;
   font-style: normal;
   color: var(--closing-melon);
@@ -299,6 +291,6 @@ function returnToBeginning(event) {
 }
 @media (prefers-reduced-motion: reduce) {
 
-  .closing-content__names span, .closing-content__eyebrow { transform: none; }
+  .closing-content__names span { transform: none; }
 }
 </style>

@@ -66,29 +66,24 @@
    '<clipPath id="'+id+'-names"><path d="M490 410L510 310L660 210H870L1026 310L1046 410L989 420L943 329L859 277L765 267L669 281L592 334L547 419Z"/></clipPath>'+
    '<clipPath id="'+id+'-date"><path d="M613 679H922V751H613Z"/></clipPath>';
   svg.innerHTML='<defs>'+clipDefs+
-   '<clipPath id="'+id+'-center"><ellipse cx="768" cy="498" rx="350" ry="318"/></clipPath>'+
-   '<radialGradient id="'+id+'-paper"><stop stop-color="#fff7e5"/><stop offset="1" stop-color="#f9edda"/></radialGradient>'+
-   // Only cover the actual ink silhouettes. Original paper remains visible between strokes.
-   '<filter id="'+id+'-ink" x="0" y="0" width="1536" height="1024" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">'+
-   '<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 -16 0 11.6"/><feMorphology operator="dilate" radius="1.25"/><feGaussianBlur stdDeviation=".45"/></filter>'+
-   '<mask id="'+id+'-outside" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><g clip-path="url(#'+id+'-center)"><image class="ink-map" width="1536" height="1024" filter="url(#'+id+'-ink)"/></g></mask>'+
    '<mask id="'+id+'-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024">'+
    strokes.map(s=>'<g'+(s.clip==='mirror'?' transform="translate(1536 0) scale(-1 1)"':s.clip?' clip-path="url(#'+id+'-'+s.clip+')"':'')+'><path d="'+s.d+'" fill="none" stroke="white" stroke-width="'+s.width+'" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" data-delay="'+Math.round(s.delay*animationScale)+'" data-duration="'+Math.round(s.duration*animationScale)+'"/></g>').join('')+
-   '</mask></defs><rect width="1536" height="1024" fill="url(#'+id+'-paper)"/>'+
-   '<image width="1536" height="1024" mask="url(#'+id+'-outside)"/>'+
+   '</mask></defs>'+
    '<image width="1536" height="1024" mask="url(#'+id+'-reveal)"/>'+
    '<image class="final-art" width="1536" height="1024" opacity="0"/>';
   svg.querySelectorAll('image').forEach(i=>i.setAttribute('href',original.getAttribute('src')));
+  const originalVisibility=original.style.visibility;
   function finish(){
    if(state.done||state.disposed)return;state.done=true;state.animations.forEach(a=>a.cancel());svg.remove();
+   original.style.visibility=originalVisibility;
    state.motion.removeEventListener('change',onMotion);host.dataset.complete='true';
    host.dispatchEvent(new CustomEvent('intro-complete',{bubbles:true}));
   }
   function onMotion(){if(state.motion.matches)finish();}
   state.finish=finish;
-  state.controller={finish,destroy(){state.disposed=true;state.animations.forEach(a=>a.cancel());svg.remove();state.motion.removeEventListener('change',onMotion);}};
+  state.controller={finish,destroy(){state.disposed=true;state.animations.forEach(a=>a.cancel());svg.remove();original.style.visibility=originalVisibility;state.motion.removeEventListener('change',onMotion);}};
   if(state.motion.matches||!Element.prototype.animate){finish();return state.controller;}
-  host.append(svg);state.motion.addEventListener('change',onMotion);
+  original.style.visibility='hidden';host.append(svg);state.motion.addEventListener('change',onMotion);
   (original.decode?original.decode():Promise.resolve()).then(()=>{
    if(state.done||state.disposed||!host.isConnected){finish();return state.controller;}
    svg.querySelectorAll('[data-delay]').forEach(p=>{

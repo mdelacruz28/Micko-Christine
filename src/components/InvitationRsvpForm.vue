@@ -27,10 +27,10 @@ const options = [
 
     <form v-if="stage === 'lookup'" class="rsvp-form" @submit.prevent="startLookup">
       <div class="form-section">
-        <p class="form-section__label">Find your invitation</p>
-        <p class="rsvp-help">Please enter your complete first and last name.</p>
+        <p class="form-section__label">Hanapin ang iyong imbitasyon</p>
+        <p class="rsvp-help">Ilagay ang iyong pangalan. (Halimbawa: Juan Dela Cruz)</p>
         <label class="form-field">
-          <span>Full Name (First Name and Last Name)</span>
+          <span>Buong Pangalan (Pangalan at Apelyido)</span>
           <input ref="focusTarget" v-model="lookupName" name="lookup-name" type="text" autocomplete="name" maxlength="120" required :disabled="busy" />
         </label>
       </div>

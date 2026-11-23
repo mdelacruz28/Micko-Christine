@@ -3,7 +3,6 @@
     <div class="gallery-section__wash" aria-hidden="true"></div>
 
     <header class="gallery-header">
-      <p class="gallery-header__eyebrow">A glimpse of us</p>
       <h2>Captured Moments</h2>
       <p class="gallery-header__intro">
         A collection of memories, quiet glances, and joyful moments that brought
@@ -315,13 +314,6 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.gallery-header__eyebrow {
-  margin: 0 0 0.75rem;
-  font-family: "Allura", cursive;
-  font-size: clamp(1.7rem, 3vw, 2.5rem);
-  color: var(--gallery-melon);
-  transform: rotate(-3deg);
-}
 
 .gallery-header h2 {
   margin: 0;

@@ -3,10 +3,9 @@
     <div class="dress-section__wash" aria-hidden="true"></div>
 
     <header class="dress-header">
-      <p class="dress-header__eyebrow">Para sa ating pagdiriwang</p>
       <h2 class="section-heading">Kasuotan sa Kasal</h2>
       <p class="dress-header__intro">
-        Magsuot ng damit na maayos, komportable, at bagay sa ating pagdiriwang sa Baguio.
+        Magsuot ng damit na komportable at bagay sa ating pagdiriwang.
       </p>
     </header>
 
@@ -30,10 +29,10 @@
           <div class="dress-card__columns">
             <div
               v-for="detail in group.details"
-              :key="detail.heading"
+              :key="detail.title"
               class="dress-card__column"
             >
-              <h4 class="dress-card__heading">{{ detail.heading }}</h4>
+              <h4 v-if="detail.heading" class="dress-card__heading">{{ detail.heading }}</h4>
               <p class="dress-card__detail-title">{{ detail.title }}</p>
               <p class="dress-card__copy">{{ detail.copy }}</p>
             </div>
@@ -65,11 +64,11 @@
       <div class="avoid-guide__items">
         <div class="avoid-item">
           <h3>Kaunting pakiusap para sa mga bisita</h3>
-          <p>Iwasan muna ang blue, puti at ivory, itim, at neon. Piliin ang warm at eleganteng garden shades. Ang puti at ivory ay nakalaan para sa bride at bridal details.</p>
+          <p>Iwasan ang blue, white at ivory, black, at neon. Piliin ang warm at eleganteng garden shades. Ang puti at ivory ay nakalaan para sa bride at bridal details.</p>
         </div>
         <div class="avoid-item">
           <h3>Komportableng lakad, komportableng gabi</h3>
-          <p>Semi-formal o smart-casual na sapatos ang bagay sa selebrasyon. Magdala rin ng jacket o shawl para sa lamig ng Baguio.</p>
+          <p>Semi-formal o smart-casual na sandals o sapatos ang bagay sa selebrasyon. Magdala rin ng jacket, shawl o anumang panglamig.</p>
         </div>
       </div>
     </section>
@@ -86,23 +85,22 @@ const failedImages = reactive(new Set())
 const featuredGroups = [
   {
     id: 'sponsor-attire-title',
-    label: 'Ninong at Ninang',
+    label: 'Para sa mga Ninong at Ninang',
     title: 'Ninong at Ninang',
     image: '/images/main%20sponsor.png',
     imageAlt: 'Mga Ninong na nakabarong at mga Ninang na nakasuot ng makukulay na gown',
     details: [
       {
-        heading: 'Para sa mga babae',
-        title: 'Para sa aming mga Ninang.',
-        copy:
-          'Mahabang gown o Filipiniana-inspired na kasuotan sa mas mapusyaw na kulay ng wedding palette. Puwedeng gawing inspirasyon ang mga kulay sa ibaba.'
-      },
-      {
-        heading: 'Para sa mga lalaki',
-        title: 'Para sa aming mga Ninong.',
+        title: 'Mga Ninong',
         copy:
           'Klasikong Barong Tagalog sa light o tradisyonal na cream na kulay, na ipinares sa formal na pantalon.'
+      },
+      {
+        title: 'Mga Ninang',
+        copy:
+          'Mahabang gown o Filipiniana-inspired na kasuotan sa mas mapusyaw na kulay ng wedding palette. Puwedeng gawing inspirasyon ang mga kulay sa ibaba.'
       }
+
     ],
     swatches: [
       { name: 'Powder Blue', color: '#9fbfd1' },
@@ -119,13 +117,11 @@ const featuredGroups = [
     imageAlt: 'Mga bisitang nakasuot ng pastel na damit, floral na gown, polo, at pantalon',
     details: [
       {
-        heading: 'Para sa mga babae',
-        title: 'Damit na bagay sa iyo.',
+        title: 'Para sa mga Babae',
         copy: 'Puwedeng midi, cocktail, o mahabang dress. Welcome ang floral prints at eleganteng solid colors, sa flowing o structured na silhouette na komportable ka.'
       },
       {
-        heading: 'Para sa mga lalaki',
-        title: 'Simple at pulidong porma.',
+        title: 'Para sa mga Lalaki',
         copy: 'Tucked-in polo o button-down, long o short sleeves, na may maayos na slacks o chinos. Bagay ang malinis at sakto sa sukat na damit sa ating garden setting.'
       }
     ],
@@ -334,13 +330,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   text-align: center;
 }
 
-.dress-header__eyebrow {
-  margin: 0 0 0.75rem;
-  font-family: 'Allura', cursive;
-  font-size: clamp(1.7rem, 3vw, 2.5rem);
-  color: var(--dress-melon);
-  transform: rotate(-3deg);
-}
 
 .dress-header h2 {
   margin: 0;
@@ -587,7 +576,7 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   }
   .dress-featured { gap: 1.5rem; }
   .dress-card__content { padding: 1.4rem; }
-  .avoid-guide { margin-top: 3.5rem; }
+  .avoid-guide { margin-top: 2rem; }
 
   .dress-card__columns {
     grid-template-columns: 1fr;
@@ -613,7 +602,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   }
 }
 .dress-header, .dress-card, .dress-card__content, .dress-card__column, .avoid-item { min-width: 0; overflow-wrap: anywhere; }
-.dress-header__eyebrow { color: var(--dress-bistre); }
 .dress-section h2, .dress-section h3 { min-width: 0; overflow-wrap: anywhere; }
 .dress-card__image-fallback { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 1.5rem 1.5rem 4rem; text-align: center; color: var(--dress-blue); font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.7rem); line-height: 1.4; }
 .dress-card__overlay { pointer-events: none; }

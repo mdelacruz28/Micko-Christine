@@ -4,7 +4,6 @@
 
     <div class="rsvp-shell">
       <header class="rsvp-header">
-        <p class="rsvp-header__eyebrow">06 / May upuan kami para sa iyo</p>
         <h2 class="section-heading">Makakasama ka ba namin?</h2>
         <p class="rsvp-header__intro">
           Mas magiging masaya ang araw na ito kung kasama ka. Pakikumpirma ang iyong pagdalo sa o bago ang {{ deadlineSentence }}.
@@ -26,15 +25,16 @@
             <p class="rsvp-info__label">Paanyaya</p>
             <h3>Para sa mga inimbitahan.</h3>
             <p>
-              May isang nakalaang upuan para sa bawat inimbitahang bisita. Pakikumpleto ang sariling RSVP at huwag munang ipasa ang invitation link.
+              May nakalaang upuan para sa bawat inimbitahang bisita. Pakikumpleto ang sariling RSVP at huwag munang ipasa ang invitation link.
             </p>
           </div>
-
+<!--
           <div class="rsvp-info__block">
+
+          </div> -->
+          <div class="rsvp-info__block rsvp-contact">
             <h3>May tanong sa RSVP?</h3>
             <p>Isang tawag lang kami.</p>
-          </div>
-          <div class="rsvp-info__block rsvp-contact">
             <a href="tel:+639499857805"><span>Micko Dela Cruz</span><strong>0949 985 7805</strong></a>
             <a href="tel:+639683238328"><span>Christine Ferrera</span><strong>0968 323 8328</strong></a>
           </div>
@@ -117,13 +117,6 @@ onBeforeUnmount(() => { rsvp.reset(); });
   width: min(100%, 760px);
   margin: 0 auto clamp(4.5rem, 8vw, 7rem);
   text-align: center;
-}
-.rsvp-header__eyebrow {
-  margin: 0 0 0.7rem;
-  font-family: "Allura", cursive;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
-  color: var(--rsvp-melon);
-  transform: rotate(-3deg);
 }
 .rsvp-header h2 {
   margin: 0;
@@ -448,7 +441,7 @@ onBeforeUnmount(() => { rsvp.reset(); });
 }
 .rsvp-footer__script {
   margin: 0 0 1.1rem;
-  font-family: "Allura", cursive;
+  font-family: "Parisienne", cursive;
   font-size: clamp(2.1rem, 4.7vw, 3.8rem);
   color: var(--rsvp-melon);
 }
@@ -478,9 +471,6 @@ onBeforeUnmount(() => { rsvp.reset(); });
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rsvp-header__eyebrow {
-    transform: none;
-  }
   .rsvp-section .attendance-option {
     transition: none;
   }

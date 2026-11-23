@@ -4,7 +4,6 @@
     <div class="entourage-section__wash" aria-hidden="true"></div>
 
     <header class="entourage-header">
-      <p class="entourage-header__eyebrow">Together with our loved ones</p>
       <h2 class="section-heading">Wedding Entourage</h2>
 
       <div class="entourage-header__ornament" aria-hidden="true">
@@ -264,14 +263,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   text-align: center;
 }
 
-.entourage-header__eyebrow {
-  margin: 0 0 0.65rem;
-  font-family: 'Allura', cursive;
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
-  color: var(--entourage-melon);
-  transform: rotate(-3deg);
-  padding-bottom: 15px;
-}
 
 .entourage-header h2 {
   margin: 0;
@@ -420,5 +411,4 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   }
 }
 .entourage-header, .credit-group, .credit-group h3, .credit-group p, .paired-headings > div { min-width: 0; overflow-wrap: anywhere; }
-.entourage-header__eyebrow { color: var(--entourage-pomegranate); }
 </style>

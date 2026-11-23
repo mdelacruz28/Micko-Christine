@@ -23,19 +23,19 @@ const timelineItems = [
     "title": "Seremonya ng Kasal"
   },
   {
-    "time": "4:00 PM",
-    "title": "Cocktail Hours"
+    "time": "4:30 PM",
+    "title": "Merienda"
   },
   {
     "time": "5:00 PM",
     "title": "Oras ng Salu-salo"
   },
   {
-    "time": "6:45 PM",
+    "time": "7:00 PM",
     "title": "Mga Talumpati"
   },
   {
-    "time": "7:45 PM",
+    "time": "8:00 PM",
     "title": "Kantahan at Kasiyahan sa Gabi"
   },
   {
@@ -68,7 +68,6 @@ useGsapContext(sectionRef, ({ gsap, scope }) => {
   <section id="timeline" ref="sectionRef" class="timeline-section" aria-labelledby="timeline-heading">
     <div class="timeline-section__wash" aria-hidden="true"></div>
     <header class="timeline-header">
-      <p class="timeline-header__eyebrow">Daloy ng ating pagdiriwang</p>
       <h2 id="timeline-heading" class="section-heading">Araw ng Kasal</h2>
       <p class="timeline-header__intro">Mula sa unang pagsalubong hanggang sa huling sayaw.</p>
     </header>
@@ -89,10 +88,10 @@ useGsapContext(sectionRef, ({ gsap, scope }) => {
       </article>
     </div>
 
-    <footer class="timeline-footer">
+    <!-- <footer class="timeline-footer">
       <p class="timeline-footer__script">Makisaksi sa aming pangako at makisaya sa pagdiriwang.</p>
       <p class="timeline-footer__note">Maaaring bahagyang magbago ang iskedyul sa araw ng kasal.</p>
-    </footer>
+    </footer> -->
   </section>
 </template>
 
@@ -109,7 +108,6 @@ useGsapContext(sectionRef, ({ gsap, scope }) => {
 }
 .timeline-section__wash { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 8% 18%,rgba(239,180,159,.2),transparent 24rem),radial-gradient(circle at 94% 72%,rgba(40,77,103,.12),transparent 28rem); }
 .timeline-header { max-width: 850px; margin: 0 auto clamp(2.5rem,5vw,4rem); text-align: center; }
-.timeline-header__eyebrow { margin: 0 0 .6rem; color: var(--timeline-bistre); font-family: 'Allura',serif; }
 .timeline-header h2 { margin: 0; }
 .timeline-header__intro { margin: 1rem 0 0; font-size: .95rem; line-height: 1.7; color: #394b56; }
 .timeline { position: relative; max-width: 860px; margin: 0 auto; padding-block: .75rem; }

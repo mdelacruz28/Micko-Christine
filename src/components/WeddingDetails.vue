@@ -2,11 +2,9 @@
   <section id="details" ref="sectionRef" class="details-section" :class="{ 'has-reveals': revealsEnabled }" @focusin="revealFocused">
     <div class="details-section__wash" aria-hidden="true"></div>
     <header class="details-header reveal-item">
-      <p class="details-header__eyebrow">Save the moment</p>
-      <h2 class="section-heading">Wedding Details</h2>
+      <h2 class="section-heading">Detalye ng Kasal</h2>
       <p class="details-header__intro">
-        We would be honored to celebrate this meaningful day with you.
-        Here are the details for our ceremony and reception.
+        Ikinagagalak namin makasama kayo sa araw na ito.
       </p>
     </header>
 
@@ -26,11 +24,11 @@
 
           <div class="event-card__meta">
             <div class="event-card__meta-item">
-              <span>Time</span>
+              <span>Simula</span>
               <strong>{{ event.time }}</strong>
             </div>
             <div class="event-card__meta-item">
-              <span>Guest arrival</span>
+              <span>Pagdating ng Bisita</span>
               <strong>{{ event.arrival }}</strong>
             </div>
           </div>
@@ -50,10 +48,10 @@
     </div>
 
     <div class="details-note reveal-item">
-      <p class="details-note__script">A gentle reminder</p>
+      <p class="details-note__script">Munting Paalala</p>
       <p>
-        As our ceremony will begin promptly, we kindly ask our guests to arrive
-        ahead of the indicated time.
+        Ang seremonya ay magsisimula sa on time, kaya't hinihiling namin sa aming
+        mga bisita na dumating nang mas maaga para makapag settle sa lugar at hindi magahol sa oras.
       </p>
     </div>
   </section>
@@ -69,7 +67,7 @@ let motionQuery
 
 const events = [
   {
-    type: 'Ceremony',
+    type: 'Ang Seremonya',
     // date: 'Sunday · January 17, 2027',
     venue: 'Bell Amphitheater',
     location: 'Camp John Hay, Baguio City',
@@ -78,20 +76,20 @@ const events = [
     note: 'Please be seated before the processional begins. The ceremony will be held in an open-air garden setting.',
     image: '/images/details/bellamp.png',
     imageAlt: 'Bell Amphitheater wedding ceremony venue',
-    button: 'View Ceremony Location',
+    button: 'Tignan ang mapa',
     mapUrl: 'https://maps.google.com/?q=Bell+Amphitheater+Camp+John+Hay'
   },
   {
-    type: 'Reception',
+    type: 'Ang Salu-salo',
     // date: 'Sunday · January 17, 2027',
     venue: 'Lafaayette Luxury Suites',
-    location: 'Baguio City',
+    location: 'Laoakan Road, Military Cut-off, Baguio City',
     time: '5:00 PM',
     arrival: '4:30 PM',
     note: 'Cocktails and light refreshments will be served before the reception program begins.',
     image: '/images/details/lafaayetteee.png',
     imageAlt: 'Lafaayette Luxury Suites wedding reception venue',
-    button: 'Get Direction to Reception',
+    button: 'Direksyon sa Salo-salo',
     mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=Bell+Amphitheater+Camp+John+Hay+Baguio&destination=Lafaayette+Luxury+Suites+Baguio&travelmode=driving'
   }
 ]
@@ -156,14 +154,12 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.details-header__eyebrow,
 .details-note__script {
   margin: 0;
   font-family: 'Allura', cursive;
   color: var(--melon);
 }
 
-.details-header__eyebrow { font-size: clamp(1.7rem, 3vw, 2.5rem); }
 
 .details-header h2 {
   margin: 0;
@@ -288,7 +284,7 @@ onBeforeUnmount(() => {
 }
 .event-card__button:hover { color: #fff; background: var(--blue); transform: translateY(-2px); }
 
-.details-note { width: min(100%, 720px); margin: clamp(4.5rem, 8vw, 7rem) auto 0; text-align: center; }
+.details-note { width: min(100%, 720px); margin: clamp(2rem, 4vw, 3.5rem) auto 0; text-align: center; }
 .details-note__script { font-size: clamp(1.8rem, 3.6vw, 2.7rem); color: var(--blue); }
 .details-note > p:last-child { margin-top: .5rem; }
 
@@ -301,7 +297,6 @@ onBeforeUnmount(() => {
 @media (max-width: 480px) { .details-section { padding-inline: 1rem; } .event-card__content { padding: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .reveal-item { opacity: 1; transform: none; transition: none; } }
 .details-header, .event-card, .event-card__content, .event-card__meta-item { min-width: 0; overflow-wrap: anywhere; }
-.details-header__eyebrow { color: var(--pomegranate); }
 .event-card__button { max-width: 100%; min-height: 44px; align-items: center; justify-content: center; text-align: center; }
 .event-card__button span { min-width: 0; }
 .event-card__meta-item span { color: var(--blue); font-size: .7rem; }

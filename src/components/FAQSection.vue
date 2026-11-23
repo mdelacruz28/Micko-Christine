@@ -2,9 +2,9 @@
   <section id="faq" ref="sectionRef" class="faq-section">
     <div class="faq-layout">
       <aside class="faq-aside">
-        <h2>May tanong?<br /><em>Heto ang sagot.</em></h2>
+        <h2><em>Narito ang sagot.</em></h2>
         <p class="faq-aside__intro">
-          Para relaxed at handa ka sa pagpunta, pinagsama-sama na namin dito ang mga detalyeng maaaring kailanganin mo.
+          Para relaxed at handa sa pagpunta, pinagsama-sama na namin dito ang mga detalyeng maaaring kailanganin mo.
         </p>
       </aside>
 
@@ -67,28 +67,28 @@ const faqs = [
   {
     question: "Puwede ba akong magsama ng plus-one?",
     answer:
-      "Bawat inimbitahang bisita ay may sariling paanyaya at isang nakalaang upuan. Hindi kasama ang plus-one o dagdag na bisita.",
-    followUp: "Pakikumpleto ang sarili mong RSVP. Kung may tanong tungkol sa imbitasyon, kausapin lang kami.",
+      "Bawat inimbitahang bisita ay may sariling paanyaya at nakalaang upuan. Hindi kasama ang plus-one o dagdag na bisita.",
+    followUp: "Pakikumpleto ang sarili mong RSVP, para makita kung ilan ang upuan ang nakalaan para sa iyo.",
   },
   {
     question: "Kasama ba sa imbitasyon ang mga bata?",
     answer:
-      "Mahal namin ang inyong mga chikiting, pero adults-only muna ang ating selebrasyon, maliban sa mga batang bahagi ng seremonya. Salamat sa pag-unawa.",
+      "Mahal namin ang inyong mga chikiting, ngunit adults-only muna ang ating selebrasyon, maliban sa mga batang bahagi ng seremonya. Salamat sa pag-unawa.",
   },
   {
-    question: "Saan puwedeng mag-park?",
+    question: "Saan puwedeng mag-park ng sasakyan?",
     answer:
       "Depende sa venue ang availability ng parking. Mas mabuting dumating nang maaga at sundin ang gabay ng venue staff at coordinators pagdating ninyo.",
   },
   {
     question: "Unplugged ba ang ceremony?",
     answer:
-      "Oo, pakiusap naming itabi muna ang inyong phones at cameras habang ginaganap ang seremonya. Gusto naming lubos nating maramdaman at mapagsaluhan ang espesyal naming araw.",
+      "Oo, pakiusap namin na itabi muna ang inyong phones at cameras habang ginaganap ang seremonya. Gusto naming lubos nating maramdaman at mapagsaluhan ang espesyal na araw na ito.",
   },
   {
     question: "Ano ang dapat dalhin para sa panahon sa Baguio?",
     answer:
-      "Maaaring malamig at mahangin, lalo na sa hapon at gabi, at posible rin ang ulan. Magdala ng payong at jacket o shawl para komportable kayo. Asahan ang mababang temperature sa Baguio sa buwan ng Enero.",
+      "Maaaring malamig at mahangin, lalo na sa hapon at gabi, at posible rin ang ulan. Magdala ng payong, jacket, shawl o anumang panlamig para komportable kayo. Asahan ang mababang temperature sa Baguio sa buwan ng Enero.",
   },
   {
     question: "May gusto ba kayong matanggap na regalo?",
@@ -104,6 +104,7 @@ const faqs = [
     question: "Puwede bang i-share ang invitation link?",
     answer: "Para sa mga inimbitahan lamang ang ating selebrasyon. Kami ay lubos na nakikiusap na panatilihing pribado ang website at mga detalye ng kasal, at huwag ipasa ang link. Salamat sa pag-iingat nito kasama namin.",
   },
+
 ];
 
 useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
