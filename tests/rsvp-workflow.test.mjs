@@ -27,3 +27,11 @@ test('mobile is required, digits-only and preserved as a string',()=>{
  assert.equal(validateDraft({...draft,mobile:'09123456789'},1),'');
  assert.match(validateDraft({...draft,mobile:'09123456789',message:'x'.repeat(1961)},1),/shorten/);
 });
+test('two-seat draft requires a distinct full companion name only when both seats are used',()=>{
+ const draft={attendance:'accept',attending_count:2,attendee_names:['Dummy Guest',''],mobile:'09123456789',dietary_notes:'',activities:[],message:''};
+ assert.match(validateDraft(draft,2),/full name/);
+ assert.match(validateDraft({...draft,attendee_names:['Dummy Guest','dummy guest']},2),/different full name/);
+ assert.equal(validateDraft({...draft,attendee_names:['Dummy Guest','Companion Guest']},2),'');
+ assert.match(validateDraft({...draft,attendee_names:['Dummy Guest','Companion Guest']},1),/valid number/);
+ assert.equal(validateDraft({...draft,attending_count:1,attendee_names:['Dummy Guest']},2),'');
+});

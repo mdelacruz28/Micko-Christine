@@ -12,7 +12,7 @@
     <div class="dress-featured">
       <article
         v-for="group in featuredGroups"
-        :key="group.title"
+        :key="group.id"
         class="dress-card"
         :aria-labelledby="group.id"
       >
@@ -20,11 +20,11 @@
           <img v-show="!failedImages.has(group.image)" :src="group.image" :alt="group.imageAlt" loading="lazy" decoding="async" @error="failedImages.add(group.image)" />
           <p v-if="failedImages.has(group.image)" class="dress-card__image-fallback" role="img" :aria-label="group.imageAlt">{{ group.imageAlt }}</p>
           <div class="dress-card__overlay" aria-hidden="true"></div>
-          <span class="dress-card__label">{{ group.label }}</span>
+          <span class="dress-card__label" :id="group.title ? undefined : group.id">{{ group.label }}</span>
         </div>
 
         <div class="dress-card__content">
-          <h3 :id="group.id">{{ group.title }}</h3>
+          <h3 v-if="group.title" :id="group.id">{{ group.title }}</h3>
 
           <div class="dress-card__columns">
             <div
@@ -38,26 +38,23 @@
             </div>
           </div>
 
-          <div
-            v-if="group.swatches?.length"
-            class="dress-card__swatches"
-            role="group"
-            :aria-label="`Mga kulay para sa ${group.title}`"
-          >
-            <p class="dress-card__swatches-title">Mga mungkahing kulay</p>
-            <span
-              v-for="swatch in group.swatches"
-              :key="swatch.name"
-              class="swatch"
-              :title="swatch.name"
-              :style="{ '--swatch-color': swatch.color }"
-            >
-              <i aria-hidden="true"></i>
-              <small>{{ swatch.name }}</small>
-            </span>
-          </div>
         </div>
       </article>
+
+      <div class="dress-palette" role="group" aria-label="Mga mungkahing kulay para sa mga Ninong, Ninang, at bisita">
+        <p class="dress-palette__title">MGA MUNGKAHING KULAY</p>
+        <div class="dress-palette__colors">
+          <span
+            v-for="swatch in palette"
+            :key="swatch.name"
+            class="swatch"
+            :style="{ '--swatch-color': swatch.color }"
+          >
+            <i aria-hidden="true"></i>
+            <small>{{ swatch.name }}</small>
+          </span>
+        </div>
+      </div>
     </div>
 
     <section class="avoid-guide" aria-label="Mga paalala sa kasuotan">
@@ -86,7 +83,7 @@ const featuredGroups = [
   {
     id: 'sponsor-attire-title',
     label: 'Para sa mga Ninong at Ninang',
-    title: 'Ninong at Ninang',
+    // title: 'Ninong at Ninang',
     image: '/images/main%20sponsor.png',
     imageAlt: 'Mga Ninong na nakabarong at mga Ninang na nakasuot ng makukulay na gown',
     details: [
@@ -101,36 +98,34 @@ const featuredGroups = [
           'Mahabang gown o Filipiniana-inspired na kasuotan sa mas mapusyaw na kulay ng wedding palette. Puwedeng gawing inspirasyon ang mga kulay sa ibaba.'
       }
 
-    ],
-    swatches: [
-      { name: 'Powder Blue', color: '#9fbfd1' },
-      { name: 'Light Melon', color: '#efb49f' },
-      { name: 'Glazed Apricot', color: '#e8a078' },
-      { name: 'Soft Bistre', color: '#b49b7a' }
     ]
   },
   {
     id: 'guest-attire-title',
     label: 'Para sa mga bisita',
-    title: 'Mga Bisita',
+    // title: 'Mga Bisita',
     image: '/images/guest%20attire.png',
     imageAlt: 'Mga bisitang nakasuot ng pastel na damit, floral na gown, polo, at pantalon',
     details: [
-      {
-        title: 'Para sa mga Babae',
-        copy: 'Puwedeng midi, cocktail, o mahabang dress. Welcome ang floral prints at eleganteng solid colors, sa flowing o structured na silhouette na komportable ka.'
+    {
+        title: 'Mga Lalaki',
+        copy: 'Tucked-in polo o button-down, long o short sleeves, na may maayos na slacks o chinos. Bagay ang malinis at sakto sa sukat na damit sa ating garden setting.'
       },
       {
-        title: 'Para sa mga Lalaki',
-        copy: 'Tucked-in polo o button-down, long o short sleeves, na may maayos na slacks o chinos. Bagay ang malinis at sakto sa sukat na damit sa ating garden setting.'
+        title: 'Mga Babae',
+        copy: 'Puwedeng midi, cocktail, o mahabang dress. Welcome ang floral prints at eleganteng solid colors, sa flowing o structured na silhouette na komportable ka.'
       }
-    ],
-    swatches: [
-      { name: 'Light Melon', color: '#efb49f' },
-      { name: 'Glazed Apricot', color: '#e8a078' },
-      { name: 'Soft Bistre', color: '#b49b7a' }
+
     ]
   }
+]
+
+const palette = [
+  { name: 'Soft Sage Green', color: '#a3b899' },
+  { name: 'Butter Yellow', color: '#f3dc83' },
+  { name: 'Blush Pink', color: '#e8adbc' },
+  { name: 'Pastel Peach', color: '#edb393' },
+  { name: 'Soft Lavender', color: '#b7a0d2' }
 ]
 
 useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
@@ -141,6 +136,7 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   const avoidItems = gsap.utils.toArray(
     scope.querySelectorAll('.avoid-item')
   )
+  const paletteCard = scope.querySelector('.dress-palette')
 
   gsap.from(header.children, {
     scrollTrigger: {
@@ -164,7 +160,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
       const label = card.querySelector('.dress-card__label')
       const content = card.querySelector('.dress-card__content')
       const contentChildren = content.children
-      const swatches = card.querySelectorAll('.swatch')
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -209,17 +204,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
           },
           '-=0.52'
         )
-      if (swatches.length) {
-        tl.from(swatches, {
-          opacity: 0,
-          scale: 0.96,
-          y: 10,
-          duration: 0.45,
-          stagger: 0.07,
-          ease: 'power2.out'
-        }, '-=0.38')
-      }
-
       // Keep the full attire illustration in frame; card entrance remains animated.
     })
   })
@@ -228,7 +212,6 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
     attireCards.forEach(card => {
       const imageWrap = card.querySelector('.dress-card__image')
       const contentChildren = card.querySelector('.dress-card__content').children
-      const swatches = card.querySelectorAll('.swatch')
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -262,15 +245,15 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
           },
           '-=0.45'
         )
-      if (swatches.length) {
-        tl.from(swatches, {
-          opacity: 0,
-          scale: 0.96,
-          duration: 0.4,
-          stagger: 0.06
-        }, '-=0.32')
-      }
     })
+  })
+
+  gsap.from(paletteCard, {
+    scrollTrigger: { trigger: paletteCard, start: 'top 85%', once: true },
+    opacity: 0,
+    y: 22,
+    duration: 0.65,
+    ease: 'power2.out'
   })
 
   gsap.from(avoidItems, {
@@ -343,7 +326,7 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   margin: 1.7rem auto 0;
   font-family: 'Manrope', sans-serif;
   font-size: clamp(0.92rem, 1.5vw, 1.05rem);
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.9;
   color: rgba(36, 49, 58, 0.72);
 }
@@ -353,7 +336,8 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.5rem);
+  column-gap: clamp(1rem, 2vw, 1.5rem);
+  row-gap: 0;
   align-items: stretch;
 }
 
@@ -483,21 +467,34 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   color: var(--dress-blue);
 }
 
-.dress-card__swatches {
+.dress-palette {
+  grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1rem;
-  margin-top: auto;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(40, 77, 103, 0.12);
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem clamp(1.25rem, 2vw, 2rem);
+  background: rgba(255,250,245,.94);
+  border: 1px solid rgba(40,77,103,.12);
+  border-top: 0;
+  box-shadow: 0 16px 40px rgba(65,56,49,.07);
+  margin-top: 70px;
 }
 
-.dress-card__swatches-title {
-  flex-basis: 100%;
+.dress-palette__colors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+}
+
+.dress-palette__title {
   margin: 0;
+  width: 100%;
+  text-align: center;
   font-family: 'Manrope', sans-serif;
-  font-size: 0.64rem;
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--dress-bistre);
@@ -506,12 +503,12 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
 .swatch {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.6rem;
 }
 
 .swatch i {
-  width: 21px;
-  height: 21px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
   display: block;
   border: 1px solid rgba(36, 49, 58, 0.1);
@@ -521,8 +518,8 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
 
 .swatch small {
   font-family: 'Manrope', sans-serif;
-  font-size: 0.72rem;
-  color: rgba(36, 49, 58, 0.62);
+  font-size: 0.9rem;
+  color: rgba(36, 49, 58, 0.84);
 }
 
 .avoid-guide {
@@ -558,6 +555,7 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   font-size: 0.84rem;
   line-height: 1.7;
   color: #37454d;
+  font-weight: 500;
 }
 
 @media (max-width: 760px) {
@@ -568,14 +566,16 @@ useGsapContext(sectionRef, ({ gsap, ScrollTrigger, scope }) => {
   .dress-featured {
     max-width: 620px;
   }
+
+  .dress-card + .dress-card { margin-top: 1.5rem; }
 }
 
 @media (max-width: 520px) {
   .dress-section {
     padding: 4rem 1rem;
   }
-  .dress-featured { gap: 1.5rem; }
   .dress-card__content { padding: 1.4rem; }
+  .dress-palette { padding: 1.25rem 1.4rem; }
   .avoid-guide { margin-top: 2rem; }
 
   .dress-card__columns {

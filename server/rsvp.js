@@ -39,15 +39,17 @@ export function createRsvpService({ database, config, now = Date.now }) {
           await put(key,current,current.until);
         };
         const existing = async id => (await db.query('SELECT * FROM responses WHERE invitation_id=$1',[id])).rows[0];
-        const individual = async invitation => {
-          if (invitation.invitation_type !== 'individual' || invitation.reserved_seats !== 1) fail_('VERIFICATION_FAILED');
+        const primaryGuest = async invitation => {
+          const individual = invitation.invitation_type === 'individual' && invitation.reserved_seats === 1;
+          const sponsorWithCompanion = invitation.invitation_type === 'couple' && invitation.reserved_seats === 2;
+          if (!individual && !sponsorWithCompanion) fail_('VERIFICATION_FAILED');
           const mappings = (await db.query('SELECT * FROM guest_names WHERE invitation_id=$1',[invitation.invitation_id])).rows;
           if (mappings.length !== 1 || !mappings[0].lookup_enabled) fail_('VERIFICATION_FAILED');
           const person = mappings[0].display_name.normalize('NFKC').trim().replace(/\s+/g,' ');
           if (!fullName_(person) || person.length > 120 || normalizeName_(person) !== mappings[0].normalized_name || normalizeName_(person) !== normalizeName_(invitation.group_label)) fail_('VERIFICATION_FAILED');
           return person;
         };
-        const view = person => ({ invitation: { label: person, guestName: person, reservedSeats: 1 }, response: null, revision: 0, deadline: config.deadline, canEdit: now() <= Date.parse(config.deadline) });
+        const view = (person, invitation) => ({ invitation: { label: person, guestName: person, reservedSeats: invitation.reserved_seats }, response: null, revision: 0, deadline: config.deadline, canEdit: now() <= Date.parse(config.deadline) });
         try {
           // Commit throttles even when validation/authentication fails.
           await rate('global',150);
@@ -63,11 +65,11 @@ export function createRsvpService({ database, config, now = Date.now }) {
             if (matches.length !== 1) fail_('VERIFICATION_FAILED');
             const invitation = matches[0];
             if (await existing(invitation.invitation_id)) return { ok: true, data: { alreadySubmitted: true } };
-            const person = await individual(invitation);
+            const person = await primaryGuest(invitation);
             const token = randomBytes(32).toString('hex');
             const expiry = now() + 1800000;
             await put('session:' + digest(config,'token',token), { invitationId: invitation.invitation_id, codeVersion: invitation.code_version }, expiry);
-            return { ok: true, data: { ...view(person), sessionToken: token, expiresAt: new Date(expiry).toISOString() } };
+            return { ok: true, data: { ...view(person, invitation), sessionToken: token, expiresAt: new Date(expiry).toISOString() } };
           }
           if (!['submit','status'].includes(request.action)) fail_('INVALID_INPUT');
           keys_(request,request.action === 'status' ? ['version','action','sessionToken'] : ['version','action','sessionToken','requestId','expectedRevision','response']);
@@ -79,13 +81,13 @@ export function createRsvpService({ database, config, now = Date.now }) {
           const invitation = (await db.query('SELECT * FROM invitations WHERE invitation_id=$1',[session.invitationId])).rows[0];
           if (!invitation?.active || invitation.code_version !== session.codeVersion) fail_('SESSION_EXPIRED');
           const saved = await existing(invitation.invitation_id);
-          if (request.action === 'status') return { ok: true, data: saved ? { alreadySubmitted: true } : view(await individual(invitation)) };
+          if (request.action === 'status') return { ok: true, data: saved ? { alreadySubmitted: true } : view(await primaryGuest(invitation), invitation) };
           if (typeof request.requestId !== 'string' || !/^[a-zA-Z0-9-]{20,80}$/.test(request.requestId) || !Number.isSafeInteger(request.expectedRevision) || request.expectedRevision < 0) fail_('INVALID_INPUT');
-          const person = await individual(invitation);
-          const response = validateResponse_(request.response,1);
+          const person = await primaryGuest(invitation);
+          const response = validateResponse_(request.response, invitation.reserved_seats);
           if (response.attendance === 'accepted') {
             if (normalizeName_(response.attendeeNames[0]) !== normalizeName_(person)) fail_('INVALID_INPUT');
-            response.attendeeNames = [person];
+            response.attendeeNames[0] = person;
           }
           const hash = digest(config,'payload',JSON.stringify(response));
           if (saved?.last_request_id === request.requestId) {

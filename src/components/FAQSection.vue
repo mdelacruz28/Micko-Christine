@@ -1,8 +1,12 @@
 <template>
   <section id="faq" ref="sectionRef" class="faq-section">
+    <header class="faq-header">
+      <h2 class="section-heading">Para sa mga katanungan.</h2>
+    </header>
+
     <div class="faq-layout">
       <aside class="faq-aside">
-        <h2><em>Narito ang sagot.</em></h2>
+        <h3><em>Narito ang sagot.</em></h3>
         <p class="faq-aside__intro">
           Para relaxed at handa sa pagpunta, pinagsama-sama na namin dito ang mga detalyeng maaaring kailanganin mo.
         </p>
@@ -187,6 +191,15 @@ onMounted(() => {
   gap: clamp(3rem, 7vw, 6rem);
   align-items: start;
 }
+.faq-header {
+  width: min(100%, 1110px);
+  margin-inline: auto;
+  text-align: center;
+}
+.faq-header .section-heading {
+  margin-block: 0;
+  color: var(--faq-blue);
+}
 .faq-aside {
   position: sticky;
   top: 0;
@@ -196,7 +209,7 @@ onMounted(() => {
   box-shadow: 0 16px 40px rgba(65, 56, 49, .07);
 }
 :global(#app .site-shell #faq .faq-aside) { background: rgba(255, 250, 245, .94); }
-.faq-aside h2 {
+#app .site-shell #faq .faq-aside h3 {
   margin: 0;
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(3rem, 4vw, 4rem);
@@ -205,10 +218,10 @@ onMounted(() => {
   line-height: 0.98;
   color: var(--faq-blue);
 }
-.faq-aside h2 em { color: var(--faq-gold); font-weight: 400; }
+.faq-aside h3 em { color: var(--faq-gold); font-weight: 400; }
 @media (min-width: 901px) {
-  #faq .faq-aside h2 { font-size: 3.5rem; }
-  .faq-aside h2 em { font-size: .82em; white-space: nowrap; }
+  #app .site-shell #faq .faq-aside h3 { font-size: 3.5rem; }
+  .faq-aside h3 em { font-size: .82em; white-space: nowrap; }
 }
 .faq-aside__intro {
   max-width: 330px;
@@ -319,7 +332,7 @@ onMounted(() => {
 .faq-item.is-open .faq-item__answer { grid-template-rows: 1fr; }
 .faq-item__answer-clip { min-height: 0; overflow: hidden; }
 .faq-aside, .faq-list, .faq-item, .faq-item__question { min-width: 0; overflow-wrap: anywhere; }
-.faq-aside h2 { font-size: clamp(3rem, 7vw, 4.25rem); }
+#app .site-shell #faq .faq-aside h3 { font-size: clamp(3rem, 7vw, 4.25rem); }
 .faq-item__button { min-height: 44px; }
 .faq-item__button:focus-visible { outline: 2px solid var(--faq-blue); outline-offset: 4px; }
 .faq-item:focus-within { opacity: 1 !important; transform: none !important; }

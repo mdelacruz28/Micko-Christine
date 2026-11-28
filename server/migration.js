@@ -43,7 +43,8 @@ export function validateSnapshot(snapshot) {
   }
   for(const row of result.invitations.filter(r=>r.active && !responded.has(r.invitation_id))) {
     const names=result.guest_names.filter(r=>r.invitation_id===row.invitation_id);
-    if (row.invitation_type!=='individual' || row.reserved_seats!==1 || names.length!==1 || !names[0].lookup_enabled || names[0].normalized_name!==normalizeName_(row.group_label)) bad();
+    const supportedSeats=(row.invitation_type==='individual' && row.reserved_seats===1) || (row.invitation_type==='couple' && row.reserved_seats===2);
+    if (!supportedSeats || names.length!==1 || !names[0].lookup_enabled || names[0].normalized_name!==normalizeName_(row.group_label)) bad();
   }
   return { rows:result, digest:createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'), counts:Object.fromEntries(Object.entries(result).map(([k,v])=>[k,v.length])) };
 }

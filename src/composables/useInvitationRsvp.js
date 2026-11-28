@@ -9,7 +9,7 @@ const blankResponse = () => ({ attendance: '', attending_count: 1, attendee_name
 export function validateDraft(form, seats) {
   if (!['accept', 'decline'].includes(form.attendance)) return 'Please choose Accept or Decline.';
   if (form.attendance === 'accept') {
-    if (!Number.isSafeInteger(form.attending_count) || form.attending_count !== 1 || seats !== 1 || form.attendee_names.length !== form.attending_count) return 'Please choose a valid number of attending guests.';
+    if (![1, 2].includes(seats) || !Number.isSafeInteger(form.attending_count) || form.attending_count < 1 || form.attending_count > seats || form.attendee_names.length !== form.attending_count) return 'Please choose a valid number of attending guests.';
     if (form.attendee_names.some(name => typeof name !== 'string' || !fullName(name) || name.length > 120)) return 'Please enter a full name for every attending guest.';
     const names = form.attendee_names.map(name => clean(name).toLowerCase());
     if (new Set(names).size !== names.length) return 'Please enter a different full name for each attending guest.';
@@ -59,6 +59,15 @@ export function useInvitationRsvp(api = createRsvpApi(), makeRequestId = createR
     } else { form.decline_note = ''; }
   }, { flush: 'sync' });
 
+  watch(() => form.attending_count, () => {
+    if (form.attendance !== 'accept') return;
+    const primary = invitation.value?.guest_name;
+    form.attendee_names = form.attending_count === 2
+      ? [primary, form.attendee_names[1] || '']
+      : [primary];
+    error.value = '';
+  }, { flush: 'sync' });
+
   function applyView(data) {
     invitation.value = data.invitation;
     revision.value = data.revision;
@@ -103,8 +112,7 @@ export function useInvitationRsvp(api = createRsvpApi(), makeRequestId = createR
   function submit() {
     if (conflict.value || !canSubmit.value) return;
     if (!pending.value) {
-      form.attending_count = form.attendance === 'accept' ? 1 : 0;
-      form.attendee_names = form.attendance === 'accept' ? [invitation.value.guest_name] : [];
+      if (form.attendance === 'accept') form.attendee_names[0] = invitation.value.guest_name;
       if (form.attendance === 'decline') { form.mobile = ''; form.dietary_notes = ''; form.activities = []; form.special_requests = ''; form.message = ''; }
       const validation = validateDraft(form, invitation.value.reserved_seats);
       if (validation) { error.value = validation; return; }

@@ -1,8 +1,22 @@
 // Local dummy data only; no DATABASE_URL is read and nothing is persisted.
 import { createServer } from 'vite';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { localBackend } from '../tests/helpers/neon.mjs';
 import { createHandler } from '../api/rsvp.js';
+import { validateSponsorNames } from '../server/sponsorSeats.js';
 const backend=await localBackend();
+const sponsorDemo=process.argv.includes('--sponsors');
+if(sponsorDemo){
+ const names=JSON.parse(await readFile(new URL('../private-rsvp/principal-sponsors.json',import.meta.url),'utf8'));
+ const normalized=validateSponsorNames(names);
+ for(const [index,name] of names.entries()){
+  const id='demo-sponsor-'+(index+1);
+  const digest=createHash('sha256').update('local-demo:'+id).digest('hex');
+  await backend.db.query("INSERT INTO invitations(invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at) VALUES($1,$2,'couple',2,$3,1,true,false,'','')",[id,name,digest]);
+  await backend.db.query('INSERT INTO guest_names(name_id,invitation_id,display_name,normalized_name,lookup_enabled) VALUES($1,$2,$3,$4,true)',['demo-name-'+(index+1),id,name,normalized[index]]);
+ }
+}
 const handler=createHandler({service:backend.call});
 const port=Number(process.env.RSVP_MIGRATION_PORT || 1012);
 const server=await createServer({
@@ -24,6 +38,6 @@ const server=await createServer({
  }}]
 });
 await server.listen();
-console.log(`Local migration preview: http://127.0.0.1:${port} (Dummy Guest; in-memory database)`);
+console.log(`Local RSVP preview: http://127.0.0.1:${port} (${sponsorDemo ? 'principal sponsor demo records' : 'Dummy Guest'}; in-memory database)`);
 const close=async()=>{await server.close();await backend.db.close();process.exit(0);};
 process.on('SIGINT',close);process.on('SIGTERM',close);

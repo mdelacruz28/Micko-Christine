@@ -9,7 +9,7 @@ const chapters = [
   {
     year: 'Ang simula',
     title: 'Noong nagtagpo ang ating mga landas.',
-    description: 'Nagsimula sa isang simpleng pagkakakilala. Hindi na namalayan na ang mga kwentuhan at tawanan ay naging isang pagkakaibigang may dalang saya, kapanatagan, at pakiramdam na nasa tahanan',
+    description: 'Nagkakilala kami sa aming kaibigan at doon na nagsimula ang aming kwento. Sa bawat kwentuhan at tawanan, unti-unting nabuo at lumalim ang aming pag-iibigan ',
     // accent: 'Sa isang simpleng "Hello", nag simula ang lahat',
     images: ["/images/story/Paths%20first%20cross/IMG_1546.webp","/images/story/Paths%20first%20cross/IMG_1573.webp","/images/story/Paths%20first%20cross/IMG_1720.webp","/images/story/Paths%20first%20cross/IMG_E0466.webp"],
     alt: 'Sina Micko at Christine sa simula ng kanilang kuwento'
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
     <div class="story-section__wash" aria-hidden="true"></div>
     <header class="story-header">
       <h2 class="section-heading" id="story-title"><span>Ang Aming Kwento</span></h2>
-      <p class="story-header__intro">Mula sa simpleng simula hanggang sa panghabang buhay na sabay naming tatahakin</p>
+      <p class="story-header__intro">Mula sa simpleng simula hanggang sa panghabang buhay.</p>
     </header>
 
     <div class="story-depth">
@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
 
     <footer class="story-ending">
       <!-- <p class="story-ending__script">Magkasamang bubuo ng magagandang alaala</p> -->
-      <div class="story-ending__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
+      <!-- <div class="story-ending__ornament" aria-hidden="true"><span></span><i></i><span></span></div> -->
     </footer>
   </section>
 </template>
@@ -203,7 +203,7 @@ onBeforeUnmount(() => {
 .story-depth { position: relative; min-width: 0; }
 .story-header { width: min(100%, 760px); margin: 0 auto clamp(2.5rem, 5vw, 4rem); text-align: center; }
 .story-header h2 { margin: 0; font-size: clamp(4rem, 8vw, 7rem); letter-spacing: -.04em; color: var(--story-blue); }
-.story-header__intro { width: min(100%, 590px); margin: 1.75rem auto 0; font-family: 'Manrope', sans-serif; font-size: clamp(.92rem, 1.5vw, 1.05rem); font-weight: 300; line-height: 1.9; color: rgba(36,49,58,.75); }
+.story-header__intro { width: min(100%, 590px); margin: 1.75rem auto 0; font-family: 'Manrope', sans-serif; font-size: clamp(.92rem, 1.5vw, 1.05rem); font-weight: 500; line-height: 1.9; color: rgba(36,49,58,.75); }
 .story-carousel { width: min(100%, 1080px); margin: 0 auto; min-width: 0; }
 /* Shared grid cells reserve the tallest chapter's natural height, including
    inactive chapters. Enlarged text can grow without fixed heights or clipping. */

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { localBackend,dummySnapshot } from './helpers/neon.mjs';
 import { accepted,submission } from './helpers/apps-script.mjs';
 import { createRsvpApi } from '../src/services/rsvpApi.js';
+import { useInvitationRsvp } from '../src/composables/useInvitationRsvp.js';
 import { createHandler } from '../api/rsvp.js';
 import { configuration } from '../server/rsvp.js';
 import { validateSnapshot,importSnapshot } from '../server/migration.js';
@@ -37,6 +38,44 @@ test('decline, immutable response, seat/name tampering, revision conflicts',asyn
  assert.equal((await submit(token,{expectedRevision:1})).error.code,'REVISION_CONFLICT');
  assert.equal((await submit(token,{response:{...accepted(0),attendance:'declined'}})).ok,true);
  const row=(await b.db.query('SELECT * FROM responses')).rows[0];assert.equal(row.attending_count,0);assert.equal(row.attendance,'declined');
+});
+test('two-seat sponsor invitation records the named companion and keeps the primary guest fixed',async()=>{
+ await b.db.query("UPDATE invitations SET invitation_type='couple', reserved_seats=2 WHERE invitation_id='inv-dummy'");
+ const api=createRsvpApi({endpoint:'/api/rsvp',fetchImpl:async(_,options)=>({ok:true,json:async()=>b.call(JSON.parse(options.body))})});
+ const flow=useInvitationRsvp(api);
+ flow.lookupName.value='Dummy Guest';await flow.startLookup();
+ assert.equal(flow.invitation.value.reserved_seats,2);
+ flow.form.attendance='accept';
+ assert.deepEqual(flow.form.attendee_names,['Dummy Guest']);
+ flow.form.attending_count=2;
+ assert.deepEqual(flow.form.attendee_names,['Dummy Guest','']);
+ flow.form.attendee_names[1]='  Companion   Guest ';
+ flow.form.mobile='09123456789';
+ await flow.submit();
+ assert.equal(flow.stage.value,'receipt');
+ const row=(await b.db.query('SELECT * FROM responses')).rows[0];
+ assert.equal(row.attending_count,2);
+ assert.deepEqual(JSON.parse(row.response_json).attendeeNames,['Dummy Guest','Companion Guest']);
+ assert.deepEqual((await b.verify()).data,{alreadySubmitted:true});
+});
+test('sponsor invitation permits one attendee or a decline, but rejects blank, duplicate and substituted companion names',async()=>{
+ await b.db.query("UPDATE invitations SET invitation_type='couple', reserved_seats=2 WHERE invitation_id='inv-dummy'");
+ const session=(await b.verify()).data;
+ assert.equal(session.invitation.reservedSeats,2);
+ const token=session.sessionToken;
+ for(const response of [
+  {...accepted(2),attendeeNames:['Dummy Guest','']},
+  {...accepted(2),attendeeNames:['Dummy Guest','dummy guest']},
+  {...accepted(2),attendeeNames:['Other Person','Companion Guest']},
+  {...accepted(2),attendeeNames:['Dummy Guest','Single']}
+ ]) assert.equal((await submit(token,{response})).error.code,'INVALID_INPUT');
+ assert.equal((await submit(token)).ok,true);
+ assert.equal((await b.db.query('SELECT attending_count FROM responses')).rows[0].attending_count,1);
+ await b.reset();
+ await b.db.query("UPDATE invitations SET invitation_type='couple', reserved_seats=2 WHERE invitation_id='inv-dummy'");
+ const declineToken=(await b.verify()).data.sessionToken;
+ assert.equal((await submit(declineToken,{response:{...accepted(0),attendance:'declined'}})).ok,true);
+ assert.equal((await b.db.query('SELECT attending_count FROM responses')).rows[0].attending_count,0);
 });
 test('unknown/ambiguous names, disabled invitation and expired session fail closed',async()=>{
  assert.equal((await b.verify('Single')).error.code,'INVALID_INPUT');
@@ -79,6 +118,11 @@ test('snapshot rejects duplicates, invalid mappings, orphan data and nonempty im
  await b.db.exec('UPDATE rsvp_control SET enabled=false');
  await assert.rejects(()=>importSnapshot(b.db,dummySnapshot()));
  assert.equal((await b.db.query('SELECT count(*)::int AS n FROM invitations')).rows[0].n,1);
+});
+test('snapshot accepts an unanswered two-seat sponsor with one primary lookup name',()=>{
+ const snapshot=dummySnapshot();
+ snapshot.invitations[1][2]='couple';snapshot.invitations[1][3]=2;
+ assert.equal(validateSnapshot(snapshot).rows.invitations[0].reserved_seats,2);
 });
 test('same-origin frontend adapter handles lost receipt and rejects arbitrary URLs',async()=>{
  let lost=true;

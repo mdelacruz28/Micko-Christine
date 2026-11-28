@@ -37,9 +37,9 @@ export function validateContract(action, data) {
   if (data.saved !== true || data.revision < 1 || !integer(data.revision) || !iso(data.updatedAt) || data.canEdit !== false) throw new RsvpError('CONTRACT');
   return { saved: true, revision: data.revision, updated_at: data.updatedAt };
  }
- if (!record(data.invitation) || typeof data.invitation.label !== 'string' || !integer(data.invitation.reservedSeats) || !validGuestName(data.invitation.guestName) || data.invitation.reservedSeats !== 1 || data.response !== null || data.revision !== 0 || typeof data.canEdit !== 'boolean' || data.deadline !== RSVP_DEADLINE) throw new RsvpError('CONTRACT');
+ if (!record(data.invitation) || typeof data.invitation.label !== 'string' || !integer(data.invitation.reservedSeats) || !validGuestName(data.invitation.guestName) || ![1,2].includes(data.invitation.reservedSeats) || data.response !== null || data.revision !== 0 || typeof data.canEdit !== 'boolean' || data.deadline !== RSVP_DEADLINE) throw new RsvpError('CONTRACT');
  if (action === 'lookup' && (!token(data.sessionToken) || !iso(data.expiresAt))) throw new RsvpError('CONTRACT');
- return { invitation: { group_label: data.invitation.label, reserved_seats: 1, guest_name: data.invitation.guestName }, deadline: data.deadline, revision: 0, can_submit: data.canEdit, session_token: data.sessionToken };
+ return { invitation: { group_label: data.invitation.label, reserved_seats: data.invitation.reservedSeats, guest_name: data.invitation.guestName }, deadline: data.deadline, revision: 0, can_submit: data.canEdit, session_token: data.sessionToken };
 }
 
 export function createRsvpApi({ endpoint = import.meta.env?.VITE_RSVP_API_URL || '/api/rsvp', fetchImpl = globalThis.fetch, timeoutMs = 20000 } = {}) {

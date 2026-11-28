@@ -46,7 +46,7 @@
       </div>
 
       <footer class="rsvp-footer">
-        <p class="rsvp-footer__script">Sana makasama ka namin sa pagdiriwang.</p>
+        <p class="rsvp-footer__script">Sana makasama ka namin sa pagdiriwang</p>
         <div class="rsvp-footer__ornament" aria-hidden="true">
           <span></span><i></i><span></span>
         </div>
@@ -200,7 +200,7 @@ onBeforeUnmount(() => { rsvp.reset(); });
   font-style: italic;
   font-weight: 500;
 }
-.rsvp-info__block > p:last-child {
+.rsvp-info__block > p:not(.rsvp-info__label) {
   margin: 0.65rem 0 0;
   font-family: "Manrope", sans-serif;
   font-size: 0.875rem;

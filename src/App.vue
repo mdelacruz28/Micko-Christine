@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, onBeforeUnmount, ref } from 'vue'
 import SharedPageBackground from './components/SharedPageBackground.vue'
+import SectionDivider from './components/SectionDivider.vue'
 import IntroScreen from './components/IntroScreen.vue'
 import HeroSection from './components/HeroSection.vue'
 import OurStory from './components/OurStory.vue'
@@ -46,13 +47,19 @@ onBeforeUnmount(() => {
     <SharedPageBackground />
     
     <HeroSection />
+    <SectionDivider dark />
     <OurStory />
+    <SectionDivider />
     <WeddingDetails />
+    <SectionDivider />
     <WeddingTimeline />
+    <SectionDivider />
     <!-- <EntourageSection /> -->
     <DressCodeSection />
+    <SectionDivider />
     <!-- <GallerySection /> -->
     <FAQSection />
+    <SectionDivider />
     <RSVPSection />
     <ClosingSection />
   </main>

@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
 .event-card__note,
 .details-note > p:last-child {
   font-family: 'Manrope', sans-serif;
-  font-weight: 300;
+  font-weight: 500;
   line-height: 1.9;
   color: rgba(36, 49, 58, 0.72);
 }

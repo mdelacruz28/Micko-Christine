@@ -28,10 +28,10 @@ const options = [
     <form v-if="stage === 'lookup'" class="rsvp-form" @submit.prevent="startLookup">
       <div class="form-section">
         <p class="form-section__label">Hanapin ang iyong imbitasyon</p>
-        <p class="rsvp-help">Ilagay ang iyong pangalan. (Halimbawa: Juan Dela Cruz)</p>
+        <p class="rsvp-help">Ilagay ang iyong buong pangalan. (Halimbawa: Juan Dela Cruz)</p>
         <label class="form-field">
-          <span>Buong Pangalan (Pangalan at Apelyido)</span>
-          <input ref="focusTarget" v-model="lookupName" name="lookup-name" type="text" autocomplete="name" maxlength="120" required :disabled="busy" />
+          <!-- <span>Buong Pangalan (Pangalan at Apelyido)</span> -->
+          <input ref="focusTarget" v-model="lookupName" name="lookup-name" type="text" autocomplete="name" aria-label="Buong Pangalan (Pangalan at Apelyido)" maxlength="120" required :disabled="busy" />
         </label>
       </div>
       <button class="rsvp-submit" type="submit" :disabled="busy">Mag-RSVP sa imbitasyon</button>
@@ -73,7 +73,7 @@ const options = [
         <p class="rsvp-verified__welcome">We saved a seat for you.</p>
         <h3 ref="focusTarget" class="rsvp-verified-title" tabindex="-1">{{ invitation.group_label }}</h3>
         <div class="rsvp-verified__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-        <p class="rsvp-verified__seat">Reserved Seats: 1</p>
+        <p class="rsvp-verified__seat">Reserved Seats: {{ invitation.reserved_seats }}</p>
         <p class="rsvp-verified__note">An intimate celebration, made more special with you.</p>
       </header>
 
@@ -93,6 +93,19 @@ const options = [
         </div>
 
         <div v-if="form.attendance === 'accept'" class="rsvp-conditional" key="accept">
+          <div v-if="invitation.reserved_seats === 2" class="form-section">
+            <label class="form-field">
+              <span>Ilang upuan ang gagamitin ninyo?</span>
+              <select v-model.number="form.attending_count" name="attending-count" required>
+                <option :value="1">Isa — ako lang</option>
+                <option :value="2">Dalawa — kasama ko ang isa pang bisita</option>
+              </select>
+            </label>
+            <label v-if="form.attending_count === 2" class="form-field">
+              <span>Buong pangalan ng kasama (pangalan at apelyido)</span>
+              <input v-model="form.attendee_names[1]" name="companion-name" type="text" autocomplete="off" maxlength="120" required />
+            </label>
+          </div>
           <div class="form-section">
             <label class="form-field"><span>Contact number (required)</span><input v-model="form.mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{11}" minlength="11" maxlength="11" required aria-describedby="rsvp-mobile-help" @input="form.mobile = $event.target.value = $event.target.value.replace(/[^0-9]/g, '')" /></label>
             <p id="rsvp-mobile-help" class="rsvp-help">Please enter your 11-digit mobile number using numbers only.</p>

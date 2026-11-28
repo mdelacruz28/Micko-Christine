@@ -38,8 +38,7 @@
           </h1>
           <p class="hero-message">Kasama ka sa susunod<br />naming kabanata.</p>
           <p class="hero-description">
-            Sa isang magandang hapon sa Baguio, sabay nating ipagdiwang ang
-            pag-ibig, pananampalataya, at bagong simula.
+            Maki-isa at makisaya sa aming espesyal na araw sa Baguio City.
           </p>
           <div
             class="hero-date"
