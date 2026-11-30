@@ -4,7 +4,6 @@ apps-script/private/
 !.env.example
 .git/
 node_modules/
-tests/
 test-results/
 playwright-report/
 review-artifacts/
