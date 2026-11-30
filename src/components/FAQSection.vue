@@ -69,9 +69,9 @@ const openIndex = ref(-1);
 
 const faqs = [
   {
-    question: "Puwede ba akong magsama ng plus-one?",
+    question: "Puwede ba akong imbita ng iba o plus-one?",
     answer:
-      "Bawat inimbitahang bisita ay may sariling paanyaya at nakalaang upuan. Hindi kasama ang plus-one o dagdag na bisita.",
+      "Ikinalulungkot namin, ngunit bawat inimbitahang bisita ay may sariling paanyaya at nakalaang upuan. Hindi kasama ang plus-one o dagdag na bisita.",
     followUp: "Pakikumpleto ang sarili mong RSVP, para makita kung ilan ang upuan ang nakalaan para sa iyo.",
   },
   {
@@ -102,11 +102,11 @@ const faqs = [
   {
     question: "Puwede ko bang baguhin ang aking RSVP?",
     answer:
-      "Pakisuri muna ang inyong mga sagot bago i-submit. Kung may kailangang baguhin, makipag-ugnayan muna sa amin para makumpirma kung maaari pa itong ma-adjust.",
+      "Pakisuri muna ang inyong mga sagot bago i-submit dahil final na ang inyong RSVP. Kung may katanungan sa RSVP, makipag-ugnayan muna sa amin sa pamamagitan ng tawag, text o chat.",
   },
   {
     question: "Puwede bang i-share ang invitation link?",
-    answer: "Para sa mga inimbitahan lamang ang ating selebrasyon. Kami ay lubos na nakikiusap na panatilihing pribado ang website at mga detalye ng kasal, at huwag ipasa ang link. Salamat sa pag-iingat nito kasama namin.",
+    answer: "Hindi, para sa mga inimbitahan lamang ang ating selebrasyon. Kami ay lubos na nakikiusap na panatilihing pribado ang website at mga detalye ng kasal, at huwag ipasa ang link. Salamat sa pag-iingat nito kasama namin.",
   },
 
 ];

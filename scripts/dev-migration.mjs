@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { localBackend } from '../tests/helpers/neon.mjs';
 import { createHandler } from '../api/rsvp.js';
 import { validateGuestLists } from '../server/additiveGuests.js';
+import { assignSponsorSeats } from '../server/sponsorSeats.js';
 const backend=await localBackend();
 const sponsorDemo=process.argv.includes('--sponsors');
 if(sponsorDemo){
@@ -17,6 +18,14 @@ if(sponsorDemo){
   await backend.db.query("INSERT INTO invitations(invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at) VALUES($1,$2,'individual',1,$3,1,true,false,'','')",[id,name,digest]);
   await backend.db.query('INSERT INTO guest_names(name_id,invitation_id,display_name,normalized_name,lookup_enabled) VALUES($1,$2,$3,$4,true)',['demo-name-'+(index+1),id,name,name.toLowerCase().replace(/\s+/g,' ').trim()]);
  }
+ const twoSeatSponsors=JSON.parse(await readFile(new URL('../private-rsvp/two-seat-sponsors.json',import.meta.url),'utf8'));
+ const database={async transaction(fn){
+  await backend.db.exec('BEGIN');
+  try{const result=await fn(backend.db);await backend.db.exec('COMMIT');return result;}
+  catch(error){await backend.db.exec('ROLLBACK');throw error;}
+ }};
+ const seatReview=await assignSponsorSeats(database,twoSeatSponsors);
+ await assignSponsorSeats(database,twoSeatSponsors,{apply:true,reviewedDigest:seatReview.digest});
 }
 const handler=createHandler({service:backend.call});
 const port=Number(process.env.RSVP_MIGRATION_PORT || 1012);

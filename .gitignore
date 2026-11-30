@@ -39,3 +39,6 @@ test-results/
 
 # Local visual review screenshots
 review-artifacts/
+
+.vercel
+.env*

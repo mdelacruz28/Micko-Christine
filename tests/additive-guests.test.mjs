@@ -49,6 +49,17 @@ test('changed live records invalidate a reviewed import', async () => {
   assert.equal((await backend.db.query('SELECT count(*)::int AS n FROM invitations')).rows[0].n, 1);
 });
 
+test('later import reviews accept already assigned two-seat sponsors', async () => {
+  const guests = ['Dummy Guest'];
+  const review = await addMissingGuests(database, guests, pairs);
+  await addMissingGuests(database, guests, pairs, { apply: true, reviewedDigest: review.digest });
+  await backend.db.query("UPDATE invitations SET invitation_type='couple',reserved_seats=2 WHERE group_label=$1", [pairs[0][0]]);
+  const repeated = await addMissingGuests(database, guests, pairs);
+  assert.equal(repeated.existing, 21);
+  assert.equal(repeated.missing, 0);
+  assert.equal(repeated.sponsorSeats, 21);
+});
+
 test('lists require exactly ten unique named sponsor pairs', () => {
   assert.throws(() => validateGuestLists(['Dummy Guest'], [...pairs.slice(0, 9), ['Dummy Guest', 'New Guest']]), /Duplicate/);
   assert.throws(() => validateGuestLists(['Dummy Guest'], pairs.slice(0, 9)), /ten sponsor pairs/);

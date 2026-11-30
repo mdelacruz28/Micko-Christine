@@ -109,7 +109,7 @@ useGsapContext(sectionRef, ({ gsap, scope }) => {
 .timeline-section__wash { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 8% 18%,rgba(239,180,159,.2),transparent 24rem),radial-gradient(circle at 94% 72%,rgba(40,77,103,.12),transparent 28rem); }
 .timeline-header { max-width: 850px; margin: 0 auto clamp(2.5rem,5vw,4rem); text-align: center; }
 .timeline-header h2 { margin: 0; }
-.timeline-header__intro { margin: 1rem 0 0; font-size: .95rem; line-height: 1.7; color: #394b56; }
+.timeline-header__intro { margin: 1rem 0 0; font-size: .95rem; line-height: 1.7; color: #394b56; font-family: 'Manrope', sans-serif; }
 .timeline { position: relative; max-width: 860px; margin: 0 auto; padding-block: .75rem; }
 .timeline::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, #c4a986 5%, #e0cfb7 50%, #c4a986 95%, transparent); }
 

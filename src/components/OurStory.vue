@@ -8,16 +8,16 @@ import { useCarouselAutoplay } from '../composables/useCarouselAutoplay.js'
 const chapters = [
   {
     year: 'Ang simula',
-    title: 'Noong nagtagpo ang ating mga landas.',
-    description: 'Nagkakilala kami sa aming kaibigan at doon na nagsimula ang aming kwento. Sa bawat kwentuhan at tawanan, unti-unting nabuo at lumalim ang aming pag-iibigan. ',
+    title: 'Noong nagtagpo ang aming mga landas.',
+    description: 'Mula sa mga simpleng kuwentuhan, tawanan, at kulitan, unti-unti kaming naging bahagi ng buhay ng isa’t isa. Hindi namin namalayan na sa mga ordinaryong araw na iyon, may nabubuo na palang isang kuwentong dadalhin kami hanggang dito. ',
     // accent: 'Sa isang simpleng "Hello", nag simula ang lahat',
     images: ["/images/story/Paths%20first%20cross/IMG_1573.webp","/images/story/Paths%20first%20cross/IMG_1720.webp","/images/story/Paths%20first%20cross/IMG_E0466.webp"],
     alt: 'Sina Micko at Christine sa simula ng kanilang kuwento'
   },
   {
     year: 'Bawat kabanata',
-    title: 'Araw-araw pinipiliin ang isa’t-isa',
-    description: 'Sa lahat ng panahon, bawat kwentuhan, bawat lugar na napuntahan at pupuntahan, unti unting natutunan na hindi lang sa malalaking bagay nasusukat ang pag-ibig. Kung hindi sa araw-araw na pagpili sa isa’t isa.',
+    title: 'Araw-araw pinipili ang isa’t isa',
+    description: 'Hindi lahat ng araw ay puro kilig at saya. May mga pagsubok ding dumaan pero sa bawat pagkakataon, mas natutunan naming makinig, umintindi, magpatawad, at piliin ang isa’t isa. At dahil sa lakas at biyaya ng Diyos, narito kami ngayon, mas handang harapin ang buhay nang magkasama.',
     // accent: 'Ang ordinaryong araw ang nagiging espesyal kapag kasama ka',
     images: ["/images/story/Growing%20SidebySide/IMG_1552.webp","/images/story/Growing%20SidebySide/IMG_1563.webp","/images/story/Growing%20SidebySide/IMG_1602.webp"],
     alt: 'Sina Micko at Christine na magkasama sa kanilang paglalakbay'
@@ -25,7 +25,7 @@ const chapters = [
   {
     year: 'Ang pangako',
     title: 'Magkasama, sa habangbuhay.',
-    description: 'Pinili na simulan ang bagong kabanata na puno ng pasasalamat at pananampalataya. Pangakong mamahalin at pipiliin sa lahat ng panahon at bawat hamon ng buhay.',
+    description: 'Sa harap ng Diyos at ng mga taong mahalaga sa amin, nangangako kaming pipiliin at mamahalin ang isa’t isa sa bawat araw. Sa saya man o lungkot, sa gitna ng pagsubok at ginhawa, mananatili kaming magkasangga at magkahawak-kamay. Isang sumpaan ng pagmamahal at katapatan, hindi lamang para sa araw na ito, kundi hanggang sa habangbuhay.',
     // accent: 'Dito magsisimula ang ating habangbuhay.',
     images: ["/images/story/Choosing%20Forever/IMG_1963.webp","/images/story/Choosing%20Forever/IMG_E1589.webp","/images/story/Choosing%20Forever/story3.jpg"],
     alt: 'Isang larawan nina Micko at Christine para sa bagong kabanata ng kanilang pagsasama'

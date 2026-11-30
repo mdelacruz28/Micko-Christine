@@ -5,7 +5,7 @@ import {createRsvpApi} from '../src/services/rsvpApi.js';
 import {useInvitationRsvp,validateDraft} from '../src/composables/useInvitationRsvp.js';
 import {encodeResponseMessage,decodeResponseMessage} from '../src/utils/rsvpDetails.js';
 function fixture(lose=false){
- const b=backend();const requests=[];let lost=false;
+ const b=backend({frontendDeadline:true});const requests=[];let lost=false;
  const api=createRsvpApi({endpoint:'https://script.google.com/macros/s/TEST/exec',fetchImpl:async(_,o)=>{
   const request=JSON.parse(o.body);requests.push(request);const result=b.call(request);
   if(lose&&!lost&&request.action==='submit'){lost=true;throw Error('lost receipt')}

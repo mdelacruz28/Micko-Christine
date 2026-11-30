@@ -4,7 +4,7 @@
     <header class="details-header reveal-item">
       <h2 class="section-heading">Detalye ng Kasal</h2>
       <p class="details-header__intro">
-        Ikinagagalak namin makasama kayo sa araw na ito.
+        Ikinagagalak naming makasama kayo sa araw na ito.
       </p>
     </header>
 
@@ -50,7 +50,7 @@
     <div class="details-note reveal-item">
       <h3 class="details-note__title">Munting Paalala</h3>
       <p>
-        Ang seremonya ay magsisimula sa on time, kaya't hinihiling namin sa aming
+        Ang seremonya ay magsisimula on time, kaya't hinihiling namin sa aming
         mga bisita na dumating nang mas maaga para makapag settle sa lugar at hindi magahol sa oras.
       </p>
     </div>

@@ -1,6 +1,6 @@
 # Live RSVP operations
 
-The Vercel API uses Neon PostgreSQL. Set RSVP_DATABASE_URL separately for Production and Preview; this dedicated variable takes precedence over the Marketplace-managed DATABASE_URL. Never share production database credentials with test environments. HMAC_SECRET is server-only and distinct per environment. VITE_RSVP_API_URL is /api/rsvp. The approved RSVP_DEADLINE is 2026-12-07T23:59:59+08:00. The previous November 15 Vercel setting is accepted during rollout, but the server enforces the December 7 cutoff from source; update the Vercel setting to December 7 when access is available.
+The Vercel API uses Neon PostgreSQL. Set RSVP_DATABASE_URL separately for Production and Preview; this dedicated variable takes precedence over the Marketplace-managed DATABASE_URL. Never share production database credentials with test environments. HMAC_SECRET is server-only and distinct per environment. VITE_RSVP_API_URL is /api/rsvp. The approved RSVP_DEADLINE is 2026-12-12T23:59:59+08:00. The previous November 15 Vercel setting remains accepted for rollout compatibility, but the server enforces the December 12 cutoff from source. Keep the Production Vercel setting aligned with December 12.
 
 Submissions require both RSVP_DISABLED=false in the deployed environment and rsvp_control.enabled=true in the selected database. Environment changes require redeployment.
 

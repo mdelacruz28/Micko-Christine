@@ -186,7 +186,7 @@ function returnToBeginning(event) {
   flex-wrap: wrap;
   gap: clamp(0.5rem, 2vw, 1.25rem);
   margin-top: clamp(2.6rem, 6vw, 4rem);
-  font-family: "Imperial Script", serif;
+  font-family: "Parisienne", sans-serif;
   font-size: clamp(2.8rem, 6vw, 5rem);
   font-style: italic;
   line-height: 1;
@@ -195,7 +195,7 @@ function returnToBeginning(event) {
   transform: rotate(-6deg);
 }
 .closing-content__names i {
-  font-family: "Parisienne", cursive;
+  font-family: "Parisienne", sans-serif;
   font-size: 0.72em;
   font-style: normal;
   color: var(--closing-melon);

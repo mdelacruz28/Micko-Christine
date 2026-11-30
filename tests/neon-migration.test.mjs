@@ -6,6 +6,7 @@ import { createRsvpApi } from '../src/services/rsvpApi.js';
 import { useInvitationRsvp } from '../src/composables/useInvitationRsvp.js';
 import { createHandler } from '../api/rsvp.js';
 import { configuration } from '../server/rsvp.js';
+import { RSVP_DEADLINE } from '../src/config/rsvp.js';
 import { validateSnapshot,importSnapshot } from '../server/migration.js';
 const b=await localBackend();
 after(()=>b.db.close());
@@ -90,10 +91,10 @@ test('persistent failed lookup rate limits survive new requests',async()=>{
  b.advance(600001);assert.equal((await b.verify('Unknown Guest')).error.code,'VERIFICATION_FAILED');
 });
 test('exact approved deadline and receipt retry after cutoff',async()=>{
- b.setNow('2026-12-07T23:59:59+08:00');
+ b.setNow(RSVP_DEADLINE);
  const token=(await b.verify()).data.sessionToken;const req={version:2,...submission(token)};
  const saved=await b.call(req);assert.equal(saved.ok,true);b.advance(1);assert.deepEqual(await b.call(req),saved);
- await b.reset();b.setNow('2026-12-08T00:00:00+08:00');
+ await b.reset();b.setNow(new Date(Date.parse(RSVP_DEADLINE)+1).toISOString());
  const lookup=await b.verify();assert.equal(lookup.data.canEdit,false);assert.equal((await submit(lookup.data.sessionToken)).error.code,'RSVP_CLOSED');
 });
 test('SQL error rolls back inserted response and returns no sensitive details',async()=>{
@@ -156,7 +157,7 @@ test('HTTP method, content type, cross-site, malformed input, size and private e
 test('server configuration and database launch gate default closed',async()=>{
  assert.throws(()=>configuration({}));
  assert.throws(()=>configuration({RSVP_DISABLED:'false',HMAC_SECRET:'x'.repeat(48),RSVP_DEADLINE:'2030-01-01T00:00:00Z'}));
- assert.equal(configuration({RSVP_DISABLED:'false',HMAC_SECRET:'x'.repeat(48),RSVP_DEADLINE:'2026-11-15T23:59:59+08:00'}).deadline,'2026-12-07T23:59:59+08:00');
+ assert.equal(configuration({RSVP_DISABLED:'false',HMAC_SECRET:'x'.repeat(48),RSVP_DEADLINE:'2026-11-15T23:59:59+08:00'}).deadline,RSVP_DEADLINE);
  await b.db.exec('UPDATE rsvp_control SET enabled=false');assert.equal((await b.verify()).error.code,'TEMPORARY_FAILURE');
 });
 

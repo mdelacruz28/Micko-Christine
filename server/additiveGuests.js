@@ -21,6 +21,7 @@ export function validateGuestLists(guests, pairs) {
 export async function addMissingGuests(database, guests, pairs, { apply = false, reviewedDigest = '', now = () => new Date().toISOString() } = {}) {
   const validated = validateGuestLists(guests, pairs);
   const requested = [...validated.guests, ...validated.pairs.flat()];
+  const sponsorNames = new Set(validated.pairs.flat().map(normalizeName_));
   return database.transaction(async db => {
     const control = (await db.query('SELECT id FROM rsvp_control WHERE id=1 FOR UPDATE')).rows[0];
     if (!control) throw new Error('RSVP control row is missing');
@@ -48,7 +49,9 @@ export async function addMissingGuests(database, guests, pairs, { apply = false,
       const match = matches[0];
       const invitation = byInvitation.get(match.invitation_id);
       const related = names.filter(row => row.invitation_id === match.invitation_id);
-      if (!invitation?.active || !match.lookup_enabled || related.length !== 1 || invitation.invitation_type !== 'individual' || invitation.reserved_seats !== 1 || normalizeName_(invitation.group_label) !== key) {
+      const oneSeat = invitation?.invitation_type === 'individual' && invitation.reserved_seats === 1;
+      const twoSeatSponsor = sponsorNames.has(key) && invitation?.invitation_type === 'couple' && invitation.reserved_seats === 2;
+      if (!invitation?.active || !match.lookup_enabled || related.length !== 1 || (!oneSeat && !twoSeatSponsor) || normalizeName_(invitation.group_label) !== key) {
         throw new Error('Existing guest invitation needs manual review; no records changed');
       }
       existing.push(name);
@@ -56,6 +59,10 @@ export async function addMissingGuests(database, guests, pairs, { apply = false,
     // Review the complete relevant database state, including response IDs. Any change
     // between review and apply invalidates the digest before an insert is attempted.
     const digest = hash({ requested, pairs: validated.pairs, invitations, names, responses });
+    const sponsorSeats = validated.pairs.flat().reduce((total, name) => {
+      const match = (mappings.get(normalizeName_(name)) || [])[0];
+      return total + (match ? byInvitation.get(match.invitation_id).reserved_seats : 1);
+    }, 0);
     if (apply) {
       if (!reviewedDigest || reviewedDigest !== digest) throw new Error('Guest review digest changed; prepare a new review');
       const stamp = now();
@@ -66,6 +73,6 @@ export async function addMissingGuests(database, guests, pairs, { apply = false,
         await db.query('INSERT INTO guest_names(name_id,invitation_id,display_name,normalized_name,lookup_enabled) VALUES($1,$2,$3,$4,true)', [nameId, invitationId, name, normalizeName_(name)]);
       }
     }
-    return { guests: validated.guests.length, sponsorPairs: validated.pairs.length, sponsorSeats: validated.pairs.length * 2, existing: existing.length, missing: missing.length, digest, applied: apply };
+    return { guests: validated.guests.length, sponsorPairs: validated.pairs.length, sponsorSeats, existing: existing.length, missing: missing.length, digest, applied: apply };
   });
 }

@@ -46,7 +46,7 @@
       </div>
 
       <footer class="rsvp-footer">
-        <p class="rsvp-footer__script">Sana makasama ka namin sa pagdiriwang</p>
+        <p class="rsvp-footer__script">Sana makasama ka namin sa pagdiriwang.</p>
         <div class="rsvp-footer__ornament" aria-hidden="true">
           <span></span><i></i><span></span>
         </div>

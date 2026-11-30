@@ -1,14 +1,17 @@
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { createHmac, randomUUID } from 'node:crypto';
+import { RSVP_DEADLINE } from '../../src/config/rsvp.js';
 
 export const secret = 'dummy-only-secret-for-local-tests-0123456789abcdef';
 export const code = '1234567890ABCDEF1234567890ABCDEF12345678';
 export const digest = (value) => createHmac('sha256', secret).update(value).digest('hex');
 
-export function backend() {
+export function backend({ frontendDeadline = false } = {}) {
   let now = Date.parse('2026-10-21T12:00:00+08:00');
-  const properties = { SPREADSHEET_ID: 'dummy-sheet', HMAC_SECRET: secret, RSVP_DEADLINE: '2026-12-07T23:59:59+08:00' };
+  const legacyDeadline = '2026-12-07T23:59:59+08:00';
+  const deadline = frontendDeadline ? RSVP_DEADLINE : legacyDeadline;
+  const properties = { SPREADSHEET_ID: 'dummy-sheet', HMAC_SECRET: secret, RSVP_DEADLINE: deadline };
   const headers = {
     Invitations: 'invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at',
     GuestNames: 'name_id,invitation_id,display_name,normalized_name,lookup_enabled',
@@ -45,7 +48,10 @@ export function backend() {
     Utilities: { Charset: { UTF_8: 'UTF_8' }, getUuid: randomUUID, computeHmacSha256Signature: (value, key) => [...createHmac('sha256', key).update(value).digest()].map(b => b > 127 ? b - 256 : b) },
     ContentService: { MimeType: { JSON: 'JSON' }, createTextOutput: text => ({ setMimeType: () => text }) }
   });
-  vm.runInContext(readFileSync(new URL('../../apps-script/Code.gs', import.meta.url), 'utf8'), context);
+  const source = readFileSync(new URL('../../apps-script/Code.gs', import.meta.url), 'utf8');
+  // Frontend adapter tests mirror the active Neon deadline; legacy backend tests
+  // continue to exercise the unchanged Apps Script source and December 7 cutoff.
+  vm.runInContext(frontendDeadline ? source.replace(`const APPROVED_RSVP_DEADLINE_ = '${legacyDeadline}';`, `const APPROVED_RSVP_DEADLINE_ = '${deadline}';`) : source, context);
   const call = body => JSON.parse(context.doPost({ postData: { contents: JSON.stringify({ version: 2, ...body }) } }));
   const verify = (name = 'Dummy Guest') => call({ action: 'lookup', fullName: name });
   return { tables, properties, context, call, verify, advance: ms => { now += ms; }, setNow: value => { now = Date.parse(value); }, setLock: value => { lockAvailable = value; }, get locked() { return locked; }, get flushes() { return flushes; } };
