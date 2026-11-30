@@ -38,7 +38,7 @@
           </h1>
           <p class="hero-message">Kasama ka sa susunod<br />naming kabanata.</p>
           <p class="hero-description">
-            Maki-isa at makisaya sa aming espesyal na araw sa Baguio City.
+            Makiisa at makisaya sa aming espesyal na araw sa Baguio City.
           </p>
           <div
             class="hero-date"

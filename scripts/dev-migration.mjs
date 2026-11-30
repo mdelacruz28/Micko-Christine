@@ -4,17 +4,18 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { localBackend } from '../tests/helpers/neon.mjs';
 import { createHandler } from '../api/rsvp.js';
-import { validateSponsorNames } from '../server/sponsorSeats.js';
+import { validateGuestLists } from '../server/additiveGuests.js';
 const backend=await localBackend();
 const sponsorDemo=process.argv.includes('--sponsors');
 if(sponsorDemo){
- const names=JSON.parse(await readFile(new URL('../private-rsvp/principal-sponsors.json',import.meta.url),'utf8'));
- const normalized=validateSponsorNames(names);
+ const pairs=JSON.parse(await readFile(new URL('../private-rsvp/principal-sponsors.json',import.meta.url),'utf8'));
+ const guests=JSON.parse(await readFile(new URL('../private-rsvp/updated-guests.json',import.meta.url),'utf8'));
+ const names=validateGuestLists(guests,pairs).pairs.flat();
  for(const [index,name] of names.entries()){
   const id='demo-sponsor-'+(index+1);
   const digest=createHash('sha256').update('local-demo:'+id).digest('hex');
-  await backend.db.query("INSERT INTO invitations(invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at) VALUES($1,$2,'couple',2,$3,1,true,false,'','')",[id,name,digest]);
-  await backend.db.query('INSERT INTO guest_names(name_id,invitation_id,display_name,normalized_name,lookup_enabled) VALUES($1,$2,$3,$4,true)',['demo-name-'+(index+1),id,name,normalized[index]]);
+  await backend.db.query("INSERT INTO invitations(invitation_id,group_label,invitation_type,reserved_seats,code_digest,code_version,active,updates_allowed,created_at,updated_at) VALUES($1,$2,'individual',1,$3,1,true,false,'','')",[id,name,digest]);
+  await backend.db.query('INSERT INTO guest_names(name_id,invitation_id,display_name,normalized_name,lookup_enabled) VALUES($1,$2,$3,$4,true)',['demo-name-'+(index+1),id,name,name.toLowerCase().replace(/\s+/g,' ').trim()]);
  }
 }
 const handler=createHandler({service:backend.call});

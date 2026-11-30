@@ -1,7 +1,7 @@
 <template>
   <section id="faq" ref="sectionRef" class="faq-section">
     <header class="faq-header">
-      <h2 class="section-heading">Para sa mga katanungan.</h2>
+      <h2 class="section-heading">Para sa mga Katanungan</h2>
     </header>
 
     <div class="faq-layout">

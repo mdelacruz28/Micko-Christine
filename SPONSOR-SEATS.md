@@ -1,23 +1,23 @@
-# Principal sponsor companion seats
+﻿# Updated guests and principal sponsor pairs
 
-The live Neon RSVP flow supports either one individual seat or two seats for a principal sponsor. A two-seat sponsor can RSVP alone or enter the full name of one companion. The primary sponsor's name is fixed by the invitation; the backend validates and stores both attending names. Declining records zero attendees. Other invitations stay at one seat.
+The couple's private lists are Git-ignored: `private-rsvp/updated-guests.json` contains 61 guests, and `private-rsvp/principal-sponsors.json` contains ten ordered pairs (20 sponsors). Each named person gets one RSVP invitation and one seat, for two seats per pair. Existing records and responses are retained. The prior companion-name, two-seat invitation flow must not be assigned to these named sponsor pairs.
 
-The private, Git-ignored sponsor list is `private-rsvp/principal-sponsors.json`. It contains the ten names supplied by the couple. It is intentionally absent from repository source and deployments. The public Entourage placeholder names are not used to assign seats.
+`npm run dev:sponsors` previews the 20 sponsor names locally with one seat each. It uses a temporary in-memory PostgreSQL database and never contacts production or Google Sheets.
 
-For a safe local preview, run `npm.cmd run dev:sponsors` and open `http://127.0.0.1:1012`. The ten sponsor names are loaded into a temporary in-memory PostgreSQL database with two seats each. This preview uses `/api/rsvp` and never connects to production or Google Sheets. Stop and restart the command to clear demo responses. Ordinary `npm run dev` still uses `.env.local`, which currently points to the old Google Apps Script URL and cannot preview the new Neon sponsor flow.
-
-Assignment requires the production code to be deployed first and a private Neon connection in `RSVP_DATABASE_URL` or `DATABASE_URL`. A dry run checks every listed name against exactly one active, unanswered, one-seat invitation with one matching primary lookup name. It prints only counts and a review digest; no guest names or connection string are logged.
+For production, run a dry review with a private Neon connection set in `RSVP_DATABASE_URL` or `DATABASE_URL`:
 
 ```powershell
-node scripts/assign-sponsor-seats.mjs private-rsvp/principal-sponsors.json
+node scripts/add-missing-guests.mjs
 ```
 
-Review the returned `count`, `pending`, and `alreadyAssigned` values. If the records match, apply the exact digest in the same private environment:
+The dry review reports list counts, existing names, missing names, and a digest. It does not write to the database. If any existing name has an inactive, ambiguous, or non-individual invitation, the review fails for manual inspection. In particular, any prior two-seat sponsor invitation must be resolved without changing an existing response.
+
+After reviewing the counts, apply the exact digest in the same private environment:
 
 ```powershell
-$env:RSVP_SPONSOR_ASSIGN_ALLOWED='true'
-node scripts/assign-sponsor-seats.mjs private-rsvp/principal-sponsors.json --apply REVIEW_DIGEST
-Remove-Item Env:RSVP_SPONSOR_ASSIGN_ALLOWED
+$env:RSVP_GUEST_IMPORT_ALLOWED='true'
+node scripts/add-missing-guests.mjs --apply REVIEW_DIGEST
+Remove-Item Env:RSVP_GUEST_IMPORT_ALLOWED
 ```
 
-The assignment is one transaction. A changed list or invitation state invalidates the digest. Existing responses are never changed. Updated invitations increment `code_version`, so any old RSVP session must start lookup again. After assignment, verify a sponsor lookup returns `reservedSeats: 2` and an ordinary guest still returns `reservedSeats: 1` without submitting a real response.
+The import runs in one transaction under the RSVP control lock. It adds only missing names as active, individual one-seat invitations. A change in existing invitations, name mappings, or responses invalidates the review digest. It never updates or deletes existing records or responses. Re-running the dry review after an import should show `missing: 0`.

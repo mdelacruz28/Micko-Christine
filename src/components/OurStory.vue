@@ -9,17 +9,17 @@ const chapters = [
   {
     year: 'Ang simula',
     title: 'Noong nagtagpo ang ating mga landas.',
-    description: 'Nagkakilala kami sa aming kaibigan at doon na nagsimula ang aming kwento. Sa bawat kwentuhan at tawanan, unti-unting nabuo at lumalim ang aming pag-iibigan ',
+    description: 'Nagkakilala kami sa aming kaibigan at doon na nagsimula ang aming kwento. Sa bawat kwentuhan at tawanan, unti-unting nabuo at lumalim ang aming pag-iibigan. ',
     // accent: 'Sa isang simpleng "Hello", nag simula ang lahat',
-    images: ["/images/story/Paths%20first%20cross/IMG_1546.webp","/images/story/Paths%20first%20cross/IMG_1573.webp","/images/story/Paths%20first%20cross/IMG_1720.webp","/images/story/Paths%20first%20cross/IMG_E0466.webp"],
+    images: ["/images/story/Paths%20first%20cross/IMG_1573.webp","/images/story/Paths%20first%20cross/IMG_1720.webp","/images/story/Paths%20first%20cross/IMG_E0466.webp"],
     alt: 'Sina Micko at Christine sa simula ng kanilang kuwento'
   },
   {
     year: 'Bawat kabanata',
     title: 'Araw-araw pinipiliin ang isa’t-isa',
-    description: 'Sa lahat ng panahon, bawat kwentuhan, bawat lugar na napuntahan at pupuntahan, unti unting natutunan na hindi lang sa malalaking bagay nasusukat ang pag-ibig. Kung hindi sa araw-araw na pagpili sa isa’t isa',
+    description: 'Sa lahat ng panahon, bawat kwentuhan, bawat lugar na napuntahan at pupuntahan, unti unting natutunan na hindi lang sa malalaking bagay nasusukat ang pag-ibig. Kung hindi sa araw-araw na pagpili sa isa’t isa.',
     // accent: 'Ang ordinaryong araw ang nagiging espesyal kapag kasama ka',
-    images: ["/images/story/Growing%20SidebySide/IMG_1552.webp","/images/story/Growing%20SidebySide/IMG_1563.webp","/images/story/Growing%20SidebySide/IMG_1602.webp","/images/story/Growing%20SidebySide/IMG_E1589.webp","/images/story/Growing%20SidebySide/story2.png"],
+    images: ["/images/story/Growing%20SidebySide/IMG_1552.webp","/images/story/Growing%20SidebySide/IMG_1563.webp","/images/story/Growing%20SidebySide/IMG_1602.webp"],
     alt: 'Sina Micko at Christine na magkasama sa kanilang paglalakbay'
   },
   {
@@ -27,7 +27,7 @@ const chapters = [
     title: 'Magkasama, sa habangbuhay.',
     description: 'Pinili na simulan ang bagong kabanata na puno ng pasasalamat at pananampalataya. Pangakong mamahalin at pipiliin sa lahat ng panahon at bawat hamon ng buhay.',
     // accent: 'Dito magsisimula ang ating habangbuhay.',
-    images: ["/images/story/Choosing%20Forever/DCJN2842.JPG","/images/story/Choosing%20Forever/story3.jpg"],
+    images: ["/images/story/Choosing%20Forever/IMG_1963.webp","/images/story/Choosing%20Forever/IMG_E1589.webp","/images/story/Choosing%20Forever/story3.jpg"],
     alt: 'Isang larawan nina Micko at Christine para sa bagong kabanata ng kanilang pagsasama'
   }
 ]

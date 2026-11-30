@@ -48,7 +48,7 @@
     </div>
 
     <div class="details-note reveal-item">
-      <p class="details-note__script">Munting Paalala</p>
+      <h3 class="details-note__title">Munting Paalala</h3>
       <p>
         Ang seremonya ay magsisimula sa on time, kaya't hinihiling namin sa aming
         mga bisita na dumating nang mas maaga para makapag settle sa lugar at hindi magahol sa oras.
@@ -83,13 +83,13 @@ const events = [
     type: 'Ang Salu-salo',
     // date: 'Sunday · January 17, 2027',
     venue: 'Lafaayette Luxury Suites',
-    location: 'Laoakan Road, Military Cut-off, Baguio City',
+    location: 'Loakan Road, Military Cut-off, Baguio City',
     time: '5:00 PM',
     arrival: '4:30 PM',
     note: 'Cocktails and light refreshments will be served before the reception program begins.',
     image: '/images/details/lafaayetteee.png',
     imageAlt: 'Lafaayette Luxury Suites wedding reception venue',
-    button: 'Direksyon sa Salo-salo',
+    button: 'Direksyon sa Salu-salo',
     mapUrl: 'https://www.google.com/maps/dir/?api=1&origin=Bell+Amphitheater+Camp+John+Hay+Baguio&destination=Lafaayette+Luxury+Suites+Baguio&travelmode=driving'
   }
 ]
@@ -154,13 +154,6 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.details-note__script {
-  margin: 0;
-  font-family: 'Allura', cursive;
-  color: var(--melon);
-}
-
-
 .details-header h2 {
   margin: 0;
   font-size: clamp(3.8rem, 8vw, 7rem);
@@ -169,7 +162,7 @@ onBeforeUnmount(() => {
 
 .details-header__intro,
 .event-card__note,
-.details-note > p:last-child {
+.details-note > p {
   font-family: 'Manrope', sans-serif;
   font-weight: 500;
   line-height: 1.9;
@@ -284,9 +277,30 @@ onBeforeUnmount(() => {
 }
 .event-card__button:hover { color: #fff; background: var(--blue); transform: translateY(-2px); }
 
-.details-note { width: min(100%, 720px); margin: clamp(2rem, 4vw, 3.5rem) auto 0; text-align: center; }
-.details-note__script { font-size: clamp(1.8rem, 3.6vw, 2.7rem); color: var(--blue); }
-.details-note > p:last-child { margin-top: .5rem; }
+.details-note {
+  width: min(100%, 1040px);
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(120, 97, 75, .25);
+  text-align: center;
+}
+.details-note__title {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #78614b;
+}
+.details-note > p {
+  max-width: 720px;
+  margin: .7rem auto 0;
+  font-size: .84rem;
+  line-height: 1.7;
+  color: #37454d;
+}
 
 .reveal-item { transition: opacity .9s ease var(--reveal-delay, 0ms), transform .9s ease var(--reveal-delay, 0ms); }
 .has-reveals .reveal-item:not(.is-visible) { opacity: 0; transform: translateY(24px); }

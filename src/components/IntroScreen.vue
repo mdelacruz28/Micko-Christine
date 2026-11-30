@@ -249,8 +249,8 @@ onBeforeUnmount(() => {
   background: #fff8e9ed;
   color: #78501e;
   font:
-    500 0.7rem/1.5 Georgia,
-    serif;
+    500 0.7rem/1.5 Manrope,
+    sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;

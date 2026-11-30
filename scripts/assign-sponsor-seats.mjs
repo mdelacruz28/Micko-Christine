@@ -10,6 +10,7 @@ export async function main(args = process.argv.slice(2), env = process.env) {
   }
   if (flag === '--apply' && env.RSVP_SPONSOR_ASSIGN_ALLOWED !== 'true') throw new Error('Set RSVP_SPONSOR_ASSIGN_ALLOWED=true for a reviewed assignment');
   const names = JSON.parse(await readFile(file, 'utf8'));
+  if (Array.isArray(names) && names.some(Array.isArray)) throw new Error('Sponsor pairs are now two named, individual one-seat invitations. Use add-missing-guests.mjs instead.');
   if (!env.RSVP_DATABASE_URL && !env.DATABASE_URL) throw new Error('A private Neon database connection is required');
   const pool = getPool(env);
   try {
