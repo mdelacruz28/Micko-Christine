@@ -17,9 +17,10 @@ test('Standalone webhook rejects wrong secret and mirrors a valid response once'
   let written;
   const tab = {
     clearContents() { written = null; },
+    getFilter() { return null; },
     getRange(_row, _column, height, width) {
       assert.equal(width, 12);
-      return { setValues(values) { assert.equal(height, values.length); written = values; } };
+      return { setValues(values) { assert.equal(height, values.length); written = values; }, createFilter() {} };
     },
     setFrozenRows(n) { assert.equal(n, 1); }
   };

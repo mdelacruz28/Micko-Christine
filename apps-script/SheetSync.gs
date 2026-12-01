@@ -71,9 +71,12 @@ function syncLiveRsvp_() {
     var values = [LIVE_RSVP_HEADERS_].concat(data.rows.map(function (row) {
       return row.map(sheetSafeCell_);
     }));
+    var oldFilter = sheet.getFilter();
+    if (oldFilter) oldFilter.remove();
     sheet.clearContents();
     sheet.getRange(1, 1, values.length, LIVE_RSVP_HEADERS_.length).setValues(values);
     sheet.setFrozenRows(1);
+    if (values.length > 1) sheet.getRange(1, 1, values.length, LIVE_RSVP_HEADERS_.length).createFilter();
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
