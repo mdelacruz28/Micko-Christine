@@ -1,5 +1,6 @@
 import { getPool, postgresDatabase } from '../server/database.js';
 import { approvedDeadlineSetting, configuration, createRsvpService, failure } from '../server/rsvp.js';
+import { notifySheetSync } from '../server/sheetSync.js';
 
 export function createHandler({ service } = {}) {
   return async (req,res) => {
@@ -32,7 +33,11 @@ export function createHandler({ service } = {}) {
         try { body=JSON.parse(body); } catch { return res.end(JSON.stringify(failure('INVALID_INPUT'))); }
       }
       const call = service || createRsvpService({ config: configuration(), database: postgresDatabase(getPool()) });
-      return res.end(JSON.stringify(await call(body)));
+      const result = await call(body);
+      if (body?.action === 'submit' && result.ok && result.data?.saved === true) {
+        await notifySheetSync();
+      }
+      return res.end(JSON.stringify(result));
     } catch {
       console.error('RSVP_CONFIGURATION_FAILURE', JSON.stringify({ databaseConfigured: Boolean(process.env.DATABASE_URL), secretConfigured: typeof process.env.HMAC_SECRET === 'string' && process.env.HMAC_SECRET.length >= 43, deadlineConfigured: approvedDeadlineSetting(process.env.RSVP_DEADLINE), enabled: process.env.RSVP_DISABLED === 'false' }));
       return res.end(JSON.stringify(failure('TEMPORARY_FAILURE')));
