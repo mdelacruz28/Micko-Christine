@@ -95,14 +95,14 @@ const options = [
         <div v-if="form.attendance === 'accept'" class="rsvp-conditional" key="accept">
           <div v-if="invitation.reserved_seats === 2" class="form-section">
             <label class="form-field">
-              <span>Ilang upuan ang gagamitin ninyo?</span>
+              <span>How many seats shall we save for you?</span>
               <select v-model.number="form.attending_count" name="attending-count" required>
-                <option :value="1">Isa — ako lang</option>
-                <option :value="2">Dalawa — kasama ko ang isa pang bisita</option>
+                <option :value="1">Just me</option>
+                <option :value="2">Me and one guest</option>
               </select>
             </label>
             <label v-if="form.attending_count === 2" class="form-field">
-              <span>Buong pangalan ng kasama (pangalan at apelyido)</span>
+              <span>Guest’s full name (first and last name)</span>
               <input v-model="form.attendee_names[1]" name="companion-name" type="text" autocomplete="off" maxlength="120" required />
             </label>
           </div>
