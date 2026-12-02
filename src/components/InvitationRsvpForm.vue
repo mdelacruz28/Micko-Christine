@@ -12,7 +12,7 @@ const activities = [
   { value: 'dance', label: 'Dance' },
   { value: 'karaoke', label: 'Karaoke' },
   { value: 'games', label: 'Games' },
-  { value: 'photos', label: 'Group Photos' }
+  // { value: 'photos', label: 'Group Photos' }
 ];
 const options = [
   { value: 'accept', title: 'Joyfully Accepts', caption: 'I will celebrate with you' },
