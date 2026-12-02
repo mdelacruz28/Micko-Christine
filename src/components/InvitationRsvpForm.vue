@@ -98,7 +98,7 @@ const options = [
               <span>How many seats shall we save for you?</span>
               <select v-model.number="form.attending_count" name="attending-count" required>
                 <option :value="1">Just me</option>
-                <option :value="2">Me and one guest</option>
+                <option :value="2">Me and my companion</option>
               </select>
             </label>
             <label v-if="form.attending_count === 2" class="form-field">
