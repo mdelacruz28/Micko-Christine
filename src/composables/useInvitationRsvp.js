@@ -68,8 +68,8 @@ export function useInvitationRsvp(api = createRsvpApi(), makeRequestId = createR
     error.value = '';
   }, { flush: 'sync' });
 
-  function applyView(data) {
-    invitation.value = data.invitation;
+  function applyView(data, enteredName) {
+    invitation.value = { ...data.invitation, display_name: enteredName };
     revision.value = data.revision;
     deadline.value = data.deadline;
     canSubmit.value = data.can_submit;
@@ -103,10 +103,11 @@ export function useInvitationRsvp(api = createRsvpApi(), makeRequestId = createR
  }
  function startLookup() {
  if (!fullName(lookupName.value) || lookupName.value.length > 120) { error.value = 'Please enter your complete first and last name.'; return; }
+ const enteredName = clean(lookupName.value);
  return run(async current => {
- const data = await api.lookup(clean(lookupName.value)); if (!current()) return;
+ const data = await api.lookup(enteredName); if (!current()) return;
  if (data.alreadySubmitted) { recorded(); return; }
- sessionToken = data.session_token; applyView(data);
+ sessionToken = data.session_token; applyView(data, enteredName);
  });
  }
   function submit() {

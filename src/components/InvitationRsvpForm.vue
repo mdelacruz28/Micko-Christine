@@ -71,7 +71,7 @@ const options = [
         </div>
         <div class="rsvp-verified__crest" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="15" rx="2"/><path d="m6 10 10 8 10-8M6 23l7-7m13 7-7-7"/></svg></div>
         <p class="rsvp-verified__welcome">We saved a seat for you.</p>
-        <h3 ref="focusTarget" class="rsvp-verified-title" tabindex="-1">{{ invitation.group_label }}</h3>
+        <h3 ref="focusTarget" class="rsvp-verified-title" tabindex="-1">{{ invitation.display_name || invitation.group_label }}</h3>
         <div class="rsvp-verified__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
         <p class="rsvp-verified__seat">Reserved Seats: {{ invitation.reserved_seats }}</p>
         <p class="rsvp-verified__note">An intimate celebration, made more special with you.</p>

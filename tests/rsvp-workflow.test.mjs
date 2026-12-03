@@ -4,6 +4,19 @@ import {nextTick} from 'vue';
 import {backend} from './helpers/apps-script.mjs';
 import {createRsvpApi} from '../src/services/rsvpApi.js';
 import {useInvitationRsvp, validateDraft} from '../src/composables/useInvitationRsvp.js';
+
+test('typed middle name appears on invitation card only', async () => {
+ const api = {lookup: async () => ({invitation:{group_label:'Mcleen Elli',guest_name:'Mcleen Elli',reserved_seats:1},revision:0,deadline:'2026-12-12T23:59:59+08:00',can_submit:true,session_token:'test-token'})};
+ const f = useInvitationRsvp(api);
+ f.lookupName.value = '  Mcleen   Kevin Elli  ';
+ await f.startLookup();
+ assert.equal(f.stage.value,'response');
+ assert.equal(f.invitation.value.display_name,'Mcleen Kevin Elli');
+ assert.equal(f.invitation.value.group_label,'Mcleen Elli');
+ assert.equal(f.invitation.value.guest_name,'Mcleen Elli');
+ f.form.attendance='accept';
+ assert.deepEqual(f.form.attendee_names,['Mcleen Elli']);
+});
 test('real API adapter and composable: lost receipt retry is frozen, first response final',async()=>{
  const b=backend({frontendDeadline:true});let lose=true;
  const api=createRsvpApi({endpoint:'https://script.google.com/macros/s/TEST/exec',fetchImpl:async(_,options)=>{const req=JSON.parse(options.body);const result=b.call(req);if(req.action==='submit'&&lose){lose=false;throw Error('lost');}return {ok:true,json:async()=>result};}});
