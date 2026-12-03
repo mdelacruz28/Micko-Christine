@@ -13,6 +13,10 @@ export function configuration(env = process.env) {
 }
 const digest = (cfg, purpose, value) => createHmac('sha256', cfg.secret).update(purpose + ':' + value).digest('hex');
 const equal = (a,b) => typeof a === 'string' && a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const firstLastKey = name => {
+  const parts = normalizeName_(name).split(' ');
+  return `${parts[0]} ${parts.at(-1)}`;
+};
 const receipt = row => ({ saved: true, revision: row.revision, attendance: row.attendance, attendingCount: row.attending_count, updatedAt: row.updated_at, canEdit: false });
 
 export function createRsvpService({ database, config, now = Date.now }) {
@@ -61,7 +65,14 @@ export function createRsvpService({ database, config, now = Date.now }) {
             const name = normalizeName_(raw);
             if (!fullName_(name)) fail_('INVALID_INPUT');
             await rate('lookup:' + digest(config,'name',name),10);
-            const matches = (await db.query('SELECT DISTINCT i.* FROM invitations i JOIN guest_names g USING(invitation_id) WHERE g.lookup_enabled AND g.normalized_name=$1 AND i.active',[name])).rows;
+            let matches = (await db.query('SELECT DISTINCT i.* FROM invitations i JOIN guest_names g USING(invitation_id) WHERE g.lookup_enabled AND g.normalized_name=$1 AND i.active',[name])).rows;
+            if (matches.length === 0) {
+              // Allow a missing or extra middle name only if first + last resolves
+              // to one active invitation. Exact names always keep precedence.
+              const candidates = (await db.query('SELECT i.*, g.normalized_name FROM invitations i JOIN guest_names g USING(invitation_id) WHERE g.lookup_enabled AND i.active')).rows;
+              const key = firstLastKey(name);
+              matches = [...new Map(candidates.filter(row => firstLastKey(row.normalized_name) === key).map(row => [row.invitation_id, row])).values()];
+            }
             if (matches.length !== 1) fail_('VERIFICATION_FAILED');
             const invitation = matches[0];
             if (await existing(invitation.invitation_id)) return { ok: true, data: { alreadySubmitted: true } };
